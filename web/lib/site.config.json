@@ -1,70 +1,253 @@
 {
   "meta": {
     "siteName": "Plinth",
-    "description": "We build things carefully. For founders and teams who need things done right.",
+    "title": "Plinth · Software studio in Red Deer and Edmonton",
+    "description": "Plinth builds web platforms, Flutter apps, data pipelines and AI features for businesses in Red Deer, Edmonton and remote. Answer three questions and get a draft scope you can send or keep.",
     "url": "https://plinth.agency",
     "ogImage": "/og-image.png"
+  },
+
+  "hero": {
+    "title": "Tell us what you're building. See what we'd build first.",
+    "lede": "Plinth is a small software studio in Red Deer and Edmonton building web platforms, Flutter apps, data pipelines and AI features. Three answers give you a draft scope to send us, keep, or take to someone else.",
+    "sendNote": "Opens your email app with the draft filled in. Nothing is sent until you press send."
+  },
+
+  "scoper": {
+    "questions": {
+      "needs": { "legend": "What are you building?", "hint": "Pick one or more" },
+      "stage": { "legend": "Where are you starting?" },
+      "worries": { "legend": "What worries you?", "hint": "Optional" }
+    },
+    "needs": [
+      {
+        "id": "mobile",
+        "label": "Mobile app",
+        "hint": "iOS and Android from one Flutter codebase",
+        "phrase": "a mobile app",
+        "stack": ["Flutter", "Dart"],
+        "question": "Does it need to work offline, and will people pay inside the app? Both stores take a share of in-app payments.",
+        "milestone": {
+          "idea": "A clickable prototype of the main flow, running on your own phone.",
+          "designs": "A test build on your phone with the first designed flow working against real data.",
+          "live": "The audit, then a first change in testers' hands through TestFlight and Google Play testing."
+        }
+      },
+      {
+        "id": "web",
+        "label": "Web platform",
+        "hint": "Portals, dashboards, admin tools, stores",
+        "phrase": "a web platform",
+        "stack": ["Next.js", "TypeScript", "PostgreSQL", "JWT sign-in", "Role-based access"],
+        "question": "Who signs in, and what should each kind of user be able to see and change?",
+        "milestone": {
+          "idea": "A clickable prototype of the main screens, on a link you can send to a customer.",
+          "designs": "The first designed flow on a staging link, working with real data.",
+          "live": "The written audit and a first fix deployed without breaking what's live."
+        }
+      },
+      {
+        "id": "data",
+        "label": "Data automation",
+        "hint": "Pipelines that collect, clean and report",
+        "phrase": "a data pipeline",
+        "stack": ["PostgreSQL", "Scheduled jobs", "Source APIs and exports"],
+        "question": "Where does the data live today (spreadsheets, exports, an inbox), and who updates it?",
+        "milestone": {
+          "idea": "One report you make by hand today, rebuilt by the pipeline and checked against your version.",
+          "designs": "The first source flowing into one database on a schedule, with a log of every run.",
+          "live": "One manual export replaced by a scheduled job, running next to the old process."
+        }
+      },
+      {
+        "id": "ai",
+        "label": "AI assistant or agent",
+        "hint": "Answers from your documents, or takes steps for you",
+        "phrase": "an AI assistant or agent",
+        "stack": ["LLM picked by test score", "Retrieval over your documents", "Evaluation set"],
+        "question": "Which documents or records should it answer from, and what must it never say or do?",
+        "milestone": {
+          "idea": "The assistant answering a set of your real questions, with a score you can read before anything is built around it.",
+          "designs": "The AI step from your designs working on real inputs, scored against the test set.",
+          "live": "The AI feature inside your product for your own staff only, scored on real cases."
+        }
+      }
+    ],
+    "stages": [
+      {
+        "id": "idea",
+        "label": "An idea",
+        "hint": "Nothing built yet. Maybe a sketch, a doc or a spreadsheet.",
+        "phrase": "starting from an idea",
+        "question": "Who is the first customer, and have they seen the idea yet?"
+      },
+      {
+        "id": "designs",
+        "label": "Designs or a spec",
+        "hint": "Screens, wireframes or a written spec exist. No code yet.",
+        "phrase": "built from your designs",
+        "question": "Are the designs final, or still open to change from what we learn while building?"
+      },
+      {
+        "id": "live",
+        "label": "A live product",
+        "hint": "People use it today and you want to add to it or fix it.",
+        "phrase": "added to your live product",
+        "question": "Can we get read access to the code and a copy of the database for the audit?"
+      }
+    ],
+    "worries": [
+      {
+        "id": "speed",
+        "label": "Launch speed",
+        "title": "Speed to launch",
+        "answer": "We cut version one down to one complete flow and keep a written later list, so nothing you cut gets lost. A smaller first release reaches real users sooner.",
+        "question": "Is there a date this has to be live for, and what happens if it slips?"
+      },
+      {
+        "id": "security",
+        "label": "Security",
+        "title": "Security",
+        "answer": "Sign-in, roles and who can see what get designed before the screens. On our e-commerce build, JWT sign-in and role-based access kept admin routes closed to customers.",
+        "question": "Do you store payment, health or personal data covered by PIPEDA or Alberta's PIPA?"
+      },
+      {
+        "id": "scale",
+        "label": "Scale",
+        "title": "Handling growth",
+        "answer": "We design the schema around the queries your busiest screens run, and index for them. The DSA tracker's schema was built that way to stay fast across three data sources.",
+        "question": "How many people use it on a busy day now, and how many do you expect in a year?"
+      },
+      {
+        "id": "accuracy",
+        "label": "AI accuracy",
+        "title": "AI getting it wrong",
+        "answer": "Answers cite their sources, a test set scores every change, and a person approves anything that goes to a customer. When the AI is unsure, it says so and hands over.",
+        "answerWithoutAi": "You flagged this without picking an AI feature. Add one above, or tell us where AI comes into it.",
+        "question": "What does a wrong answer cost you: an annoyed customer, or a legal problem?"
+      }
+    ],
+    "phases": {
+      "define": { "name": "Pin down version one", "detail": "A written scope: who uses it, the one job it must do well, and a later list for everything else.", "gives": "Written scope" },
+      "review": { "name": "Review the designs, plan the build", "detail": "We walk the designs against your data and the awkward cases (empty screens, errors, roles), then write the technical plan.", "gives": "Technical plan" },
+      "audit": { "name": "Read the code and the data", "detail": "A short audit of how it is built, what is fragile and what blocks the new work.", "gives": "Audit notes" },
+      "sources": { "name": "Map the sources", "detail": "Every spreadsheet, export, API and inbox the data comes from, how often it changes, and who owns it.", "gives": "Source map" },
+      "testset": { "name": "Build the test set", "detail": "Real questions or inputs from your business, with the answers you'd accept. Every version of the AI is scored against it.", "gives": "Test set" },
+      "prototype": { "name": "Clickable prototype", "detail": "Screens you can tap through before any production code, while changes are still cheap.", "gives": "Prototype link" },
+      "foundations": { "name": "Fix what blocks the new work", "detail": "Only the problems in the way: a schema change, a missing test, an auth gap. No rewrite for its own sake.", "gives": "Fixes merged" },
+      "build-web": { "name": "Build the platform", "detail": "Frontend, API and PostgreSQL schema, with sign-in and roles in place from the start.", "gives": "Staging link" },
+      "build-mobile": { "name": "Build the app", "detail": "One Flutter codebase for iOS and Android, plus the API and database it talks to.", "detailWithWeb": "One Flutter codebase for iOS and Android, using the same API as the platform.", "gives": "Test builds" },
+      "build-data": { "name": "Build the pipeline", "detail": "Scheduled jobs that collect, clean and load the data into one database, with a log of every run.", "gives": "Running pipeline" },
+      "build-ai": { "name": "Build the AI feature", "detail": "An assistant that answers from your documents and shows its sources, or an agent limited to steps you approve.", "gives": "Scored AI feature" },
+      "parallel": { "name": "Run it next to the manual process", "detail": "For a few cycles the pipeline and the old way run side by side, so you can check the numbers match before you switch.", "gives": "Matched numbers" },
+      "pilot": { "name": "Pilot with a person approving", "detail": "The AI drafts and a person signs off. It takes on more only when the scores and the approvals say it can.", "gives": "Approval log" },
+      "stores": { "name": "Release to the stores", "detail": "TestFlight and Google Play testing with real users, then submission to both stores.", "gives": "Store listings" },
+      "rollout": { "name": "Roll out in steps", "detail": "Release to a few users first, watch what happens, then everyone.", "gives": "Release notes" },
+      "switch": { "name": "Switch over", "detail": "The manual process retires. The pipeline runs on its own and tells someone when a run fails.", "gives": "Manual step retired" },
+      "launch": { "name": "Launch to first users", "detail": "Real people use it. We fix what they trip on and write down how it all runs.", "gives": "Live product" }
+    },
+    "sheet": {
+      "label": "Draft scope",
+      "legend": "Highlighted: what your last answer changed",
+      "phasesTitle": "What we'd build first",
+      "milestoneTitle": "First milestone",
+      "concernsTitle": "Your worries, and what we'd do",
+      "stackTitle": "Likely stack",
+      "stackNote": "A starting point. If you already run something that works, we build on it.",
+      "stackNoteLive": "Your current stack comes first. These are what we'd add.",
+      "questionsTitle": "What we'd ask you",
+      "bigScope": "That's a lot for a first scope. We'd ship the {first} part first and add the rest once it's in use.",
+      "notDecided": "Not in this draft: price and dates. Both depend on your answers to the questions above, so we put them in writing after we talk.",
+      "empty": "Pick at least one thing you're building and the draft fills in here."
+    }
   },
 
   "work": [
     {
       "id": "dsa-tracker",
       "label": "DSA Progress Tracker",
-      "project": "Multi-Source DSA Platform",
-      "description": "A centralized platform for tracking coding progress across LeetCode, GeeksforGeeks, and Code360 — with automated dataset generation, LLM-powered query refinement, and a deeply optimized database schema that keeps everything lightning fast.",
+      "project": "Multi-source DSA platform",
+      "description": "One place to track coding practice across LeetCode, GeeksforGeeks and Code360, with automated dataset generation, LLM-refined search queries and a relational schema tuned to stay fast.",
+      "needs": ["web", "data", "ai"],
+      "handled": ["scale"],
+      "stack": ["Next.js", "PostgreSQL", "Search APIs", "LLM query refinement"],
       "links": {
         "live": null,
         "demo": null
       },
       "prose": [
-        "We built a full stack DSA progress tracking platform using Next.js and PostgreSQL. The goal was to centralize problem tracking across LeetCode, GeeksforGeeks, and Code360.",
+        "We built a full-stack DSA progress tracking platform with Next.js and PostgreSQL. The goal was to centralize problem tracking across LeetCode, GeeksforGeeks and Code360.",
         "The heavy lifting was in the automated dataset generation. We aggregated sheets using search APIs, refined the queries with an LLM, and extracted company tags directly from extension network responses.",
-        "The result is a responsive platform with infinite scroll, detailed modals, and a deeply optimized relational schema to ensure multi-source progress tracking remains fast."
+        "The result is a responsive platform with infinite scroll, detailed modals, and an optimized relational schema that keeps multi-source progress tracking fast."
       ]
     },
     {
       "id": "ecommerce",
       "label": "E-Commerce",
-      "project": "Admin & Customer Workflows",
-      "description": "A complete e-commerce platform with a customer-facing storefront and a full admin dashboard — secured by JWT authentication, role-based access control, and a PostgreSQL schema built to handle real-world order complexity.",
+      "project": "Admin and customer workflows",
+      "description": "A storefront for customers and a full admin dashboard for staff, secured with JWT authentication and role-based access, on a PostgreSQL schema built for real order complexity.",
+      "needs": ["web"],
+      "handled": ["security"],
+      "stack": ["PostgreSQL", "JWT sign-in", "Role-based access"],
       "links": {
         "live": null,
         "demo": null
       },
       "prose": [
-        "We engineered a complete e-commerce platform balancing dedicated Admin Dashboards with smooth Customer-facing workflows.",
-        "Security and architecture were the primary focus. We secured access with JWT-based authentication and enforced strict RBAC to prevent sensitive route exposure.",
-        "Underneath, the PostgreSQL schema was designed from scratch to ensure referential integrity, supporting everything from cart logic and orders to multi-address user profiles."
+        "We built a complete e-commerce platform that balances dedicated admin dashboards with customer-facing workflows.",
+        "Security and architecture were the primary focus. Access runs through JWT-based authentication, and strict role-based access control keeps sensitive routes from being exposed.",
+        "Underneath, we designed the PostgreSQL schema from scratch for referential integrity, covering cart logic, orders and user profiles with multiple addresses."
       ]
     }
   ],
 
   "services": [
     {
-      "id": "flutter",
-      "label": "Flutter Apps",
-      "heading": "Apps that feel right.",
-      "body": "We design and build cross-platform mobile apps that feel native on every device — from smooth onboarding flows to complex data-driven screens. You get one codebase, iOS and Android, and quality that users actually notice."
+      "id": "mobile",
+      "label": "Mobile app",
+      "heading": "Flutter apps for iOS and Android",
+      "body": "Cross-platform mobile apps from one codebase, from the onboarding flow to data-heavy screens, with the API behind them.",
+      "notFor": "If people would open it once a month, a fast mobile website is cheaper and skips the app stores."
     },
     {
-      "id": "full-stack",
-      "label": "Full-Stack Web",
-      "heading": "Systems with structure.",
-      "body": "We build web products end to end — fast, responsive frontends paired with secure, scalable backends and well-designed databases. Clean architecture means less tech debt and code your next developer won't resent."
+      "id": "web",
+      "label": "Web platform",
+      "heading": "Full-stack web platforms",
+      "body": "Frontends, APIs and databases built together: customer portals, admin dashboards, stores and internal tools, with sign-in and roles done properly.",
+      "notFor": "If an off-the-shelf tool already does the job (Shopify, a booking app), we'll say so and point you to it."
     },
     {
       "id": "data",
-      "label": "Data & Automation",
-      "heading": "Make your data work for you.",
-      "body": "We build pipelines that collect, clean, and structure your data automatically — so you stop doing it by hand. Whether it's integrating third-party sources, automating reports, or building internal tools around your data, we make it just work."
+      "label": "Data automation",
+      "heading": "Data pipelines and automation",
+      "body": "Pipelines that collect, clean and structure your data on a schedule, so reports, syncs and internal tools stop depending on someone copying and pasting.",
+      "notFor": "If the process still changes every week, automate it once it settles. A script that chases a moving target breaks."
     },
     {
       "id": "ai",
-      "label": "AI Features & Agents",
-      "heading": "AI that does a real job.",
-      "body": "We add AI where it earns its place: assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take the repetitive steps out of a workflow. Built on your data, tested against real cases, and wired into the software you already run."
+      "label": "AI assistant or agent",
+      "heading": "AI features and agents",
+      "body": "Assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take repetitive steps out of a workflow. Tested against real cases and wired into the software you already run.",
+      "notFor": "If a rule, a search box or a form would do the job, use that. It's cheaper and never makes things up."
     }
   ],
+
+  "process": [
+    { "title": "Send the draft", "body": "By email or the project form. Add anything the three questions missed." },
+    { "title": "Get a reply within 24 hours", "body": "With our questions, starting with the ones on your draft." },
+    { "title": "Agree the first milestone", "body": "We talk it through, then send a written scope with an estimate for that milestone." },
+    { "title": "Use it before planning the rest", "body": "You see the first milestone working before the later phases are planned in detail." }
+  ],
+
+  "about": {
+    "title": "A small studio that builds the base first.",
+    "body": [
+      "A plinth is the block a sculpture stands on. Most of our work is that block: the schema, sign-in and roles, the APIs and the jobs that move data around. Nobody admires it, and everything on top depends on it.",
+      "We're a founder-led engineering studio. We care most about API design, data modelling and security, because those are the foundations that are hardest to fix later."
+    ],
+    "timezone": "Mountain Time",
+    "remote": "Remote clients welcome"
+  },
 
   "testimonials": {
     "show": true,
@@ -74,21 +257,27 @@
         "quote": "Plinth delivered a rock-solid backend in half the time we expected. The PostgreSQL schema they designed has scaled with zero issues as our user base tripled.",
         "name": "Marcus Holt",
         "role": "CTO, Fynlo",
-        "initials": "MH"
+        "initials": "MH",
+        "needs": ["web"],
+        "worries": ["scale", "speed"]
       },
       {
         "id": "t2",
         "quote": "We handed them a vague idea and they came back with a working Flutter app in 6 weeks. The attention to API design and security was exactly what we needed.",
         "name": "Priya Nair",
         "role": "Founder, Stackform",
-        "initials": "PN"
+        "initials": "PN",
+        "needs": ["mobile"],
+        "worries": ["speed", "security"]
       },
       {
         "id": "t3",
         "quote": "The data pipeline they built saves us 20+ hours of manual work every week. They understood our domain quickly and built something genuinely production-ready.",
         "name": "Jordan Ellis",
         "role": "Head of Ops, Circula",
-        "initials": "JE"
+        "initials": "JE",
+        "needs": ["data"],
+        "worries": []
       }
     ]
   },
@@ -97,7 +286,9 @@
 
   "contact": {
     "formUrl": "https://forms.gle/YrLw9kDyqBtEry948",
-    "note": "We'll get back to you within 24 hours."
+    "note": "We'll get back to you within 24 hours.",
+    "title": "Send us the draft.",
+    "body": "Email it as it is, or add to it first. If you'd rather not use the draft, the project form asks the same things in more words."
   },
 
   "serviceAreas": [
@@ -111,8 +302,8 @@
 
   "footer": {
     "logo": "Plinth",
-    "tagline": "We build scalable software and platforms you can depend on.",
+    "tagline": "Web platforms, Flutter apps, data pipelines and AI features. Red Deer, Edmonton and remote.",
     "email": "devcodes2206@gmail.com",
-    "copyright": "© 2026 · Plinth Agency"
+    "copyright": "© 2026 Plinth"
   }
 }
