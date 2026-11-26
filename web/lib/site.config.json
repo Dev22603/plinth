@@ -57,6 +57,12 @@
       "label": "Data & Automation",
       "heading": "Make your data work for you.",
       "body": "We build pipelines that collect, clean, and structure your data automatically — so you stop doing it by hand. Whether it's integrating third-party sources, automating reports, or building internal tools around your data, we make it just work."
+    },
+    {
+      "id": "ai",
+      "label": "AI Features & Agents",
+      "heading": "AI that does a real job.",
+      "body": "We add AI where it earns its place: assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take the repetitive steps out of a workflow. Built on your data, tested against real cases, and wired into the software you already run."
     }
   ],
 
