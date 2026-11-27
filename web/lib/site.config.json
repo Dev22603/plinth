@@ -1,38 +1,66 @@
 {
   "meta": {
     "siteName": "Plinth",
-    "description": "We build things carefully. For founders and teams who need things done right.",
+    "title": "Plinth · Custom software, mobile apps, data and AI for Alberta businesses",
+    "description": "Plinth is a small software studio serving Red Deer, Edmonton and remote clients. We design, build and support web platforms, Flutter apps, data pipelines and AI features.",
     "url": "https://plinth.agency",
     "ogImage": "/og-image.png"
   },
+
+  "hero": {
+    "title": "From a rough idea to software you can stand on.",
+    "lede": "Plinth is a small software studio for founders and businesses in Red Deer, Edmonton and remote.",
+    "offer": "We design, build and support",
+    "cta": "Start a project",
+    "mapTitle": "Network map",
+    "mapNote": "Every project stops at Discovery and Design, takes the lines it needs for the build, then comes back together for Launch and Support.",
+    "youAreHere": "You are here"
+  },
+
+  "nav": [
+    { "href": "#services", "label": "Services" },
+    { "href": "#process", "label": "Process" },
+    { "href": "#work", "label": "Work" },
+    { "href": "#about", "label": "About" }
+  ],
 
   "work": [
     {
       "id": "dsa-tracker",
       "label": "DSA Progress Tracker",
-      "project": "Multi-Source DSA Platform",
-      "description": "A centralized platform for tracking coding progress across LeetCode, GeeksforGeeks, and Code360 — with automated dataset generation, LLM-powered query refinement, and a deeply optimized database schema that keeps everything lightning fast.",
+      "project": "Multi-source DSA platform",
+      "lines": ["W", "D", "A"],
+      "description": "One place to track coding progress across LeetCode, GeeksforGeeks and Code360, built on an automatically generated problem dataset and LLM-refined search queries.",
+      "byLine": {
+        "W": "A Next.js and PostgreSQL app with infinite scroll, detail modals and a relational schema built for progress from three sources.",
+        "D": "Problem sheets gathered through search APIs. Company tags extracted from a browser extension's network responses.",
+        "A": "An LLM refines the search queries that build the dataset."
+      },
       "links": {
         "live": null,
         "demo": null
       },
       "prose": [
-        "We built a full stack DSA progress tracking platform using Next.js and PostgreSQL. The goal was to centralize problem tracking across LeetCode, GeeksforGeeks, and Code360.",
+        "We built a full-stack DSA progress tracking platform using Next.js and PostgreSQL. The goal was to centralize problem tracking across LeetCode, GeeksforGeeks and Code360.",
         "The heavy lifting was in the automated dataset generation. We aggregated sheets using search APIs, refined the queries with an LLM, and extracted company tags directly from extension network responses.",
-        "The result is a responsive platform with infinite scroll, detailed modals, and a deeply optimized relational schema to ensure multi-source progress tracking remains fast."
+        "The result is a responsive platform with infinite scroll, detailed modals, and a relational schema designed to keep multi-source progress tracking fast."
       ]
     },
     {
       "id": "ecommerce",
       "label": "E-Commerce",
-      "project": "Admin & Customer Workflows",
-      "description": "A complete e-commerce platform with a customer-facing storefront and a full admin dashboard — secured by JWT authentication, role-based access control, and a PostgreSQL schema built to handle real-world order complexity.",
+      "project": "Admin and customer workflows",
+      "lines": ["W"],
+      "description": "A storefront for customers and a full admin dashboard for the team, secured with JWT authentication and role-based access control, on a PostgreSQL schema built for real order complexity.",
+      "byLine": {
+        "W": "Storefront and admin dashboard, each with its own workflows. JWT authentication and strict role-based access, so admin routes stay closed to customers. A PostgreSQL schema designed from scratch for carts, orders and multi-address profiles."
+      },
       "links": {
         "live": null,
         "demo": null
       },
       "prose": [
-        "We engineered a complete e-commerce platform balancing dedicated Admin Dashboards with smooth Customer-facing workflows.",
+        "We engineered a complete e-commerce platform balancing dedicated admin dashboards with smooth customer-facing workflows.",
         "Security and architecture were the primary focus. We secured access with JWT-based authentication and enforced strict RBAC to prevent sensitive route exposure.",
         "Underneath, the PostgreSQL schema was designed from scratch to ensure referential integrity, supporting everything from cart logic and orders to multi-address user profiles."
       ]
@@ -42,35 +70,128 @@
   "services": [
     {
       "id": "flutter",
-      "label": "Flutter Apps",
-      "heading": "Apps that feel right.",
-      "body": "We design and build cross-platform mobile apps that feel native on every device — from smooth onboarding flows to complex data-driven screens. You get one codebase, iOS and Android, and quality that users actually notice."
+      "letter": "M",
+      "label": "Flutter apps",
+      "short": "Flutter apps",
+      "heading": "One codebase, on iOS and Android.",
+      "body": "We design and build cross-platform mobile apps in Flutter, from the first onboarding screen to data-heavy views. One codebase ships to iOS and Android, so every feature lands on both."
     },
     {
       "id": "full-stack",
-      "label": "Full-Stack Web",
-      "heading": "Systems with structure.",
-      "body": "We build web products end to end — fast, responsive frontends paired with secure, scalable backends and well-designed databases. Clean architecture means less tech debt and code your next developer won't resent."
+      "letter": "W",
+      "label": "Full-stack web",
+      "short": "web platforms",
+      "heading": "Web platforms with a sound structure.",
+      "body": "Interfaces, backends and databases built together: responsive screens, secure logins and roles, and a schema designed before the first table exists. The next developer who opens the code will be able to work with it."
     },
     {
       "id": "data",
-      "label": "Data & Automation",
-      "heading": "Make your data work for you.",
-      "body": "We build pipelines that collect, clean, and structure your data automatically — so you stop doing it by hand. Whether it's integrating third-party sources, automating reports, or building internal tools around your data, we make it just work."
+      "letter": "D",
+      "label": "Data & automation",
+      "short": "data pipelines",
+      "heading": "Stop copying data by hand.",
+      "body": "Pipelines that collect, clean and structure your data on a schedule. We join up third-party sources, automate the reports someone builds by hand every week, and put internal tools around the numbers you already have."
     },
     {
       "id": "ai",
-      "label": "AI Features & Agents",
+      "letter": "A",
+      "label": "AI features & agents",
+      "short": "AI features",
       "heading": "AI that does a real job.",
       "body": "We add AI where it earns its place: assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take the repetitive steps out of a workflow. Built on your data, tested against real cases, and wired into the software you already run."
     }
   ],
 
+  "network": {
+    "stations": {
+      "discovery": "Discovery",
+      "design": "Design",
+      "screens": "Screens & flows",
+      "ios": "iOS + Android",
+      "interface": "Interface",
+      "docs": "Answers from your docs",
+      "collect": "Collect",
+      "clean": "Clean",
+      "database": "Your database",
+      "agents": "Agents",
+      "shop": "E-Commerce",
+      "structured": "Structured data",
+      "api": "API + logins",
+      "reports": "Reports",
+      "dsa": "DSA Tracker",
+      "launch": "Launch",
+      "support": "Support"
+    },
+    "notes": {
+      "database": "AI features run on the same database and logins as the rest of your app.",
+      "structured": "AI turns messy inputs into structured data that pipelines can carry.",
+      "api": "Your mobile app and your web app share one backend.",
+      "dsa": "Past project: web, data and AI in one build.",
+      "shop": "Past project: storefront and admin."
+    },
+    "changeFor": "Change for",
+    "alsoOn": "Also on",
+    "servicesTitle": "What we build",
+    "legend": {
+      "stop": "Stop",
+      "change": "Lines meet: they share this part",
+      "trunk": "Every project stops here",
+      "project": "Past project"
+    }
+  },
+
+  "process": {
+    "title": "How a project runs",
+    "intro": "Five stops, always in this order. The build is where a project takes the lines it needs.",
+    "nextStop": "Next stop",
+    "leaveWith": "You leave with",
+    "steps": [
+      {
+        "id": "discovery",
+        "name": "Discovery",
+        "body": "A call about the problem, then a close look at how the work gets done today. We agree what the first version has to do and what can wait.",
+        "leaveWith": "A written scope for the first version"
+      },
+      {
+        "id": "design",
+        "name": "Design",
+        "body": "Screens and data model, designed together, with the riskiest part tried early. You see how it will work before the build starts.",
+        "leaveWith": "Designs and a data model you have signed off"
+      },
+      {
+        "id": "build",
+        "name": "Build",
+        "body": "Built in small pieces, with working software to try as we go. AI features are tested against real examples from your business.",
+        "leaveWith": "Working software you can use"
+      },
+      {
+        "id": "launch",
+        "name": "Launch",
+        "body": "We put it live, bring existing data across where there is some, and keep a close eye on the first weeks.",
+        "leaveWith": "Software your team is using"
+      },
+      {
+        "id": "support",
+        "name": "Support",
+        "body": "Fixes, updates and the next round of features when you need them, from the people who built it.",
+        "leaveWith": "A team that already knows your code"
+      }
+    ]
+  },
+
+  "workSection": {
+    "title": "Projects we've built",
+    "linesLabel": "Lines used",
+    "intro": "Each project is a station on the map. The lines tell you what kind of work it needed."
+  },
+
   "testimonials": {
     "show": true,
+    "title": "What clients say",
     "items": [
       {
         "id": "t1",
+        "line": "W",
         "quote": "Plinth delivered a rock-solid backend in half the time we expected. The PostgreSQL schema they designed has scaled with zero issues as our user base tripled.",
         "name": "Marcus Holt",
         "role": "CTO, Fynlo",
@@ -78,6 +199,7 @@
       },
       {
         "id": "t2",
+        "line": "M",
         "quote": "We handed them a vague idea and they came back with a working Flutter app in 6 weeks. The attention to API design and security was exactly what we needed.",
         "name": "Priya Nair",
         "role": "Founder, Stackform",
@@ -85,6 +207,7 @@
       },
       {
         "id": "t3",
+        "line": "D",
         "quote": "The data pipeline they built saves us 20+ hours of manual work every week. They understood our domain quickly and built something genuinely production-ready.",
         "name": "Jordan Ellis",
         "role": "Head of Ops, Circula",
@@ -93,11 +216,30 @@
     ]
   },
 
+  "about": {
+    "title": "Where we work",
+    "paragraphs": [
+      "Plinth is a small software studio led by an engineer. You talk directly with the people who design your data model and write your code, from the first call through support.",
+      "A plinth is the base a statue stands on. We build software the same way: the data model, logins and permissions done properly first, so everything added later has something solid under it."
+    ],
+    "areaNote": "Red Deer and Edmonton in person, anywhere else by video call. Mountain Time.",
+    "remote": "Remote clients",
+    "remoteNote": "by video call"
+  },
+
   "team": [],
 
   "contact": {
+    "title": "Tell us what you're trying to build.",
+    "body": "Fill in a short project form or email us directly. The first stop is a conversation about the problem.",
     "formUrl": "https://forms.gle/YrLw9kDyqBtEry948",
-    "note": "We'll get back to you within 24 hours."
+    "note": "We'll get back to you within 24 hours.",
+    "stepsTitle": "What happens next",
+    "steps": [
+      "You send the form or an email.",
+      "We'll get back to you within 24 hours.",
+      "Discovery: a call about the problem."
+    ]
   },
 
   "serviceAreas": [
@@ -111,8 +253,8 @@
 
   "footer": {
     "logo": "Plinth",
-    "tagline": "We build scalable software and platforms you can depend on.",
+    "tagline": "Custom software for founders and businesses in Red Deer, Edmonton and remote.",
     "email": "devcodes2206@gmail.com",
-    "copyright": "© 2026 · Plinth Agency"
+    "copyright": "© 2026 Plinth"
   }
 }

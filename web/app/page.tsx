@@ -1,22 +1,27 @@
-import Navbar from "../components/nav/Navbar";
+import Nav from "../components/Nav";
 import Hero from "../components/sections/Hero";
-import Services from "../components/sections/Services";
-import Work from "../components/sections/Work";
+import Lines from "../components/sections/Lines";
+import Route from "../components/sections/Route";
+import Stations from "../components/sections/Stations";
 import Testimonials from "../components/sections/Testimonials";
 import About from "../components/sections/About";
 import Contact from "../components/sections/Contact";
-import Footer from "../components/footer/Footer";
+import Footer from "../components/Footer";
 import { testimonials } from "../lib/data";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main className="w-full" style={{ overflowX: "hidden" }}>
+      <a href="#main" className="skip">
+        Skip to content
+      </a>
+      <Nav />
+      <main id="main">
         <Hero />
-        <Services />
-        <Work />
-        {testimonials.show && <Testimonials items={testimonials.items} />}
+        <Lines />
+        <Route />
+        <Stations />
+        {testimonials.show && <Testimonials />}
         <About />
         <Contact />
       </main>
