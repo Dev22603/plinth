@@ -1,142 +1,119 @@
-"use client";
+import { about, socialLinks } from "../../lib/data";
+import { bayer8 } from "../../lib/plinth-scene";
 
-import { useRef, useEffect, useState } from "react";
-import { team, serviceAreas } from "../../lib/data";
-
-const STATS = [
-    { value: "2+", label: "Years building", accent: "#000" },
-    { value: "100%", label: "Remote team", accent: "#23A094" },
-    { value: "∞", label: "No stack limits", accent: "#FF90E8" },
+// Alberta, rasterised to a 1-bit cell grid at build time (lon, lat; BC border approximated along the divide).
+const ALBERTA: [number, number][] = [
+  [-120, 60], [-110, 60], [-110, 49], [-114.07, 49], [-114.45, 49.3], [-114.7, 49.63], [-114.68, 50.05],
+  [-115.05, 50.6], [-115.6, 50.95], [-116.29, 51.45], [-116.9, 51.78], [-117.32, 52.17], [-117.8, 52.47],
+  [-118.47, 52.89], [-118.85, 53.17], [-119.4, 53.55], [-120, 53.8],
 ];
+const CITIES = [
+  { name: "Edmonton", lon: -113.49, lat: 53.55 },
+  { name: "Red Deer", lon: -113.81, lat: 52.27 },
+];
+const PER_DEG = 9;
+const KX = Math.cos((54.5 * Math.PI) / 180);
+const CELL = 6;
+const COLS = Math.ceil(10 * KX * PER_DEG) + 2;
+const ROWS = 11 * PER_DEG + 2;
+const toCell = (lon: number, lat: number) => [Math.round((lon + 120) * KX * PER_DEG) + 1, Math.round((60 - lat) * PER_DEG) + 1] as const;
+
+function inside(x: number, y: number) {
+  // point in polygon, in cell space
+  const pts = ALBERTA.map(([lo, la]) => [(lo + 120) * KX * PER_DEG + 1, (60 - la) * PER_DEG + 1]);
+  let c = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+
+function buildMap() {
+  const grid: boolean[][] = Array.from({ length: ROWS }, (_, y) => Array.from({ length: COLS }, (_, x) => inside(x + 0.5, y + 0.5)));
+  const ink: boolean[][] = grid.map((row, y) =>
+    row.map((v, x) => {
+      if (!v) return false;
+      const edge = !grid[y - 1]?.[x] || !grid[y + 1]?.[x] || !row[x - 1] || !row[x + 1];
+      return edge || bayer8(x, y) < 0.08;
+    }),
+  );
+  // Highway 2 between the two cities
+  const [ax, ay] = toCell(CITIES[0].lon, CITIES[0].lat);
+  const [bx, by] = toCell(CITIES[1].lon, CITIES[1].lat);
+  const steps = Math.max(Math.abs(bx - ax), Math.abs(by - ay));
+  for (let i = 0; i <= steps; i++) {
+    const x = Math.round(ax + ((bx - ax) * i) / steps), y = Math.round(ay + ((by - ay) * i) / steps);
+    ink[y][x] = true;
+    if (ink[y][x + 1] !== undefined) ink[y][x + 1] = false;
+    if (ink[y][x - 1] !== undefined) ink[y][x - 1] = false;
+  }
+  for (const c of CITIES) {
+    const [cx, cy] = toCell(c.lon, c.lat);
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) ink[cy + dy][cx + dx] = Math.max(Math.abs(dx), Math.abs(dy)) !== 1;
+  }
+  // merge horizontal runs into rects
+  let rects = "";
+  ink.forEach((row, y) => {
+    let x = 0;
+    while (x < COLS) {
+      if (!row[x]) { x++; continue; }
+      let e = x;
+      while (e < COLS && row[e]) e++;
+      rects += `M${x * CELL} ${y * CELL}h${(e - x) * CELL}v${CELL}h-${(e - x) * CELL}z`;
+      x = e;
+    }
+  });
+  return rects;
+}
+
+const PATH = buildMap();
 
 export default function About() {
-    const sectionRef = useRef<HTMLElement>(null);
-    const [visible, setVisible] = useState(false);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
-            { threshold: 0.08 }
-        );
-        if (sectionRef.current) observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <section
-            id="about"
-            ref={sectionRef}
-            style={{
-                background: "#F6D800",
-                borderTop: "4px solid #000",
-                padding: "clamp(64px, 10vw, 120px) 0",
-                position: "relative",
-                overflow: "hidden",
-            }}
+  const linkedin = socialLinks.find((s) => s.platform === "LinkedIn");
+  const W = COLS * CELL, H = ROWS * CELL;
+  const [ex, ey] = toCell(CITIES[0].lon, CITIES[0].lat);
+  const [rx, ry] = toCell(CITIES[1].lon, CITIES[1].lat);
+  return (
+    <section id="about" className="about" aria-labelledby="about-title">
+      <div className="wrap about-grid">
+        <div className="about-copy">
+          <h2 id="about-title">{about.heading}</h2>
+          {about.body.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+          <dl className="facts">
+            {about.facts.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {linkedin && (
+            <p>
+              <a className="link" href={linkedin.href} target="_blank" rel="noopener noreferrer">
+                The founder on LinkedIn
+              </a>
+            </p>
+          )}
+        </div>
+        <svg
+          className="map"
+          viewBox={`0 0 ${W + 140} ${H}`}
+          width={W + 140}
+          height={H}
+          role="img"
+          aria-label="Map of Alberta marking Edmonton and Red Deer, about 150 km apart on Highway 2."
+          shapeRendering="crispEdges"
         >
-            {/* Decorative rings */}
-            <div aria-hidden="true" className="animate-spin-slow" style={{ position: "absolute", bottom: "-120px", right: "-120px", width: "360px", height: "360px", borderRadius: "9999px", border: "3px dashed rgba(0,0,0,0.12)", pointerEvents: "none" }} />
-            <div aria-hidden="true" style={{ position: "absolute", top: "-60px", left: "-60px", width: "240px", height: "240px", borderRadius: "9999px", border: "3px dashed rgba(0,0,0,0.08)", pointerEvents: "none" }} />
-
-            <div className="container" style={{ position: "relative", zIndex: 1 }}>
-                {/* Label */}
-                <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)", transition: "opacity 0.6s ease, transform 0.6s ease", marginBottom: "clamp(40px, 5vw, 64px)" }}>
-                    <span style={{ display: "inline-block", borderRadius: "9999px", border: "2px solid #000", background: "#000", color: "#F6D800", padding: "8px 20px", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "var(--font-display)", transform: "rotate(-1deg)" }}>
-                        ✦ About Plinth
-                    </span>
-                </div>
-
-                {/* Two-row layout */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "clamp(40px, 6vw, 64px)" }}>
-
-                    {/* Row 1: headline + two paragraphs */}
-                    <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(40px)", transition: "opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s" }}>
-                        <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-display)", fontWeight: 900, letterSpacing: "-0.04em", lineHeight: 0.95, color: "#000", marginBottom: "40px" }}>
-                            We build it<br />right.
-                        </h2>
-                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "clamp(24px, 4vw, 48px)" }}>
-                            <p style={{ fontSize: "clamp(17px, 1.8vw, 20px)", lineHeight: 1.7, color: "#000", fontWeight: 400 }}>
-                                We&apos;re an engineering team focused on building production-ready software. We&apos;ve built e-commerce platforms, complex data ingestion pipelines, and cross-platform mobile apps.
-                            </p>
-                            <p style={{ fontSize: "clamp(17px, 1.8vw, 20px)", lineHeight: 1.7, color: "rgba(0,0,0,0.7)", fontWeight: 400 }}>
-                                We care deeply about architecture — API design, data modeling, and security — because those are the foundations that are hardest to fix later.
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Row 2: 4-card grid (3 stats + availability) */}
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px", alignItems: "stretch" }}>
-                        {STATS.map((stat, i) => (
-                            <div
-                                key={stat.label}
-                                style={{
-                                    background: stat.accent,
-                                    borderRadius: "20px",
-                                    border: "3px solid #000",
-                                    padding: "clamp(24px, 3vw, 36px)",
-                                    boxShadow: "4px 4px 0px #000",
-                                    opacity: visible ? 1 : 0,
-                                    transform: visible ? "translateY(0)" : "translateY(48px)",
-                                    transition: `opacity 0.6s cubic-bezier(0.16,1,0.3,1) ${0.2 + i * 0.1}s, transform 0.6s cubic-bezier(0.16,1,0.3,1) ${0.2 + i * 0.1}s`,
-                                }}
-                            >
-                                <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(40px, 5vw, 60px)", fontWeight: 900, letterSpacing: "-0.04em", lineHeight: 1, color: stat.accent === "#000" ? "#F6D800" : "#fff", marginBottom: "8px" }}>
-                                    {stat.value}
-                                </div>
-                                <div style={{ fontSize: "13px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: stat.accent === "#000" ? "rgba(246,216,0,0.7)" : "rgba(255,255,255,0.7)" }}>
-                                    {stat.label}
-                                </div>
-                            </div>
-                        ))}
-
-                        {/* Availability + serving */}
-                        <div style={{ background: "#fff", borderRadius: "20px", border: "3px solid #000", padding: "clamp(24px, 3vw, 36px)", boxShadow: "4px 4px 0px #000", opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(48px)", transition: "opacity 0.6s cubic-bezier(0.16,1,0.3,1) 0.5s, transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.5s" }}>
-                            <div style={{ marginBottom: "20px" }}>
-                                <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#8E8E8E", marginBottom: "10px" }}>Availability</p>
-                                <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", borderRadius: "9999px", background: "#FF90E8", border: "2px solid #000", padding: "8px 16px", fontSize: "13px", fontWeight: 700, color: "#000" }}>
-                                    <span style={{ width: "8px", height: "8px", borderRadius: "9999px", background: "#23A094", boxShadow: "0 0 8px #23A094", animation: "pulse-glow 2s ease-in-out infinite", display: "inline-block", flexShrink: 0 }} />
-                                    Taking new projects
-                                </div>
-                            </div>
-                            {serviceAreas.length > 0 && (
-                                <div>
-                                    <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#8E8E8E", marginBottom: "10px" }}>Serving</p>
-                                    {serviceAreas.map((area: { city: string; country: string }) => (
-                                        <div key={area.city} style={{ fontSize: "14px", fontWeight: 600, color: "#000", display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
-                                            <span style={{ width: "6px", height: "6px", borderRadius: "9999px", background: "#23A094", flexShrink: 0, display: "inline-block" }} />
-                                            {area.city}, {area.country}
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Team — shown only when populated */}
-                    {team.length > 0 && (
-                        <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(32px)", transition: "opacity 0.6s ease 0.6s, transform 0.6s ease 0.6s" }}>
-                            <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 800, color: "#000", marginBottom: "20px", letterSpacing: "-0.02em" }}>The team</h3>
-                            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-                                {team.map((m: { name: string; role: string; avatar?: string }) => (
-                                    <div key={m.name} style={{ background: "#fff", borderRadius: "16px", border: "2px solid #000", padding: "12px 20px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "2px 2px 0px #000" }}>
-                                        {m.avatar ? (
-                                            <img src={m.avatar} alt={m.name} style={{ width: "40px", height: "40px", borderRadius: "9999px", border: "2px solid #000", objectFit: "cover" }} />
-                                        ) : (
-                                            <div style={{ width: "40px", height: "40px", borderRadius: "9999px", background: "#FF90E8", border: "2px solid #000", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 900, color: "#000", flexShrink: 0 }}>
-                                                {m.name[0]}
-                                            </div>
-                                        )}
-                                        <div>
-                                            <p style={{ fontSize: "15px", fontWeight: 700, color: "#000" }}>{m.name}</p>
-                                            <p style={{ fontSize: "13px", color: "#8E8E8E" }}>{m.role}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </div>
-            </div>
-        </section>
-    );
+          <path d={PATH} fill="currentColor" />
+          {[[ex, ey], [rx, ry]].map(([cx, cy]) => (
+            <rect key={cy} x={(cx + 3) * CELL} y={cy * CELL + CELL / 2 - 1} width={W + 6 - (cx + 3) * CELL} height={2} fill="currentColor" />
+          ))}
+          <text x={W + 12} y={ey * CELL + CELL / 2 + 5}>Edmonton</text>
+          <text x={W + 12} y={ry * CELL + CELL / 2 + 5}>Red Deer</text>
+          <text className="map-small" x={W + 12} y={((ey + ry) / 2) * CELL + CELL / 2 + 5}>≈150 km, Hwy 2</text>
+        </svg>
+      </div>
+    </section>
+  );
 }

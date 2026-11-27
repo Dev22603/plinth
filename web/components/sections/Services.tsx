@@ -1,201 +1,70 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { services } from "../../lib/data";
 
-const ACCENT_COLORS = ["#FF90E8", "#F6D800", "#23A094"];
-const ACCENT_NAMES = ["pink", "yellow", "teal"];
+const ALT: Record<string, string> = {
+  mobile: "1-bit drawing of a phone standing on a dock, on a small plinth.",
+  web: "1-bit drawing of a browser window on a stand, on a small plinth.",
+  data: "1-bit drawing of a database, three stacked discs, on a small plinth.",
+  ai: "1-bit drawing of a stack of documents with a speech bubble above it, on a small plinth.",
+};
 
 export default function Services() {
-    const sectionRef = useRef<HTMLElement>(null);
-    const [visible, setVisible] = useState(false);
+  const [active, setActive] = useState(services[0].id);
+  const listRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
-            { threshold: 0.1 }
-        );
-        if (sectionRef.current) observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <section
-            id="services"
-            ref={sectionRef}
-            style={{
-                background: "#000",
-                borderTop: "4px solid #000",
-                padding: "clamp(64px, 10vw, 120px) 0",
-                position: "relative",
-                overflow: "hidden",
-            }}
-        >
-            {/* Background text watermark */}
-            <div
-                aria-hidden="true"
-                style={{
-                    position: "absolute",
-                    top: "50%",
-                    left: "50%",
-                    transform: "translate(-50%, -50%)",
-                    fontSize: "clamp(120px, 20vw, 240px)",
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 900,
-                    letterSpacing: "-0.06em",
-                    color: "rgba(255,255,255,0.03)",
-                    whiteSpace: "nowrap",
-                    userSelect: "none",
-                    pointerEvents: "none",
-                }}
-            >
-                SERVICES
-            </div>
-
-            <div className="container" style={{ position: "relative", zIndex: 1 }}>
-                {/* Section header */}
-                <div
-                    style={{
-                        opacity: visible ? 1 : 0,
-                        transform: visible ? "translateY(0)" : "translateY(32px)",
-                        transition: "opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)",
-                        marginBottom: "clamp(48px, 6vw, 80px)",
-                        display: "flex",
-                        alignItems: "flex-end",
-                        justifyContent: "space-between",
-                        flexWrap: "wrap",
-                        gap: "24px",
-                    }}
-                >
-                    <div>
-                        <p style={{
-                            fontFamily: "var(--font-display)",
-                            fontSize: "12px",
-                            fontWeight: 700,
-                            letterSpacing: "0.1em",
-                            textTransform: "uppercase",
-                            color: "#FF90E8",
-                            marginBottom: "16px",
-                        }}>
-                            What we do
-                        </p>
-                        <h2 style={{
-                            fontFamily: "var(--font-display)",
-                            fontSize: "var(--text-display)",
-                            fontWeight: 900,
-                            letterSpacing: "-0.04em",
-                            lineHeight: 0.95,
-                            color: "#fff",
-                        }}>
-                            Built for<br />
-                            <span style={{ color: "#FF90E8" }}>every layer.</span>
-                        </h2>
-                    </div>
-                    <p style={{
-                        maxWidth: "360px",
-                        fontSize: "16px",
-                        lineHeight: 1.65,
-                        color: "rgba(255,255,255,0.6)",
-                        fontWeight: 400,
-                    }}>
-                        We work end-to-end across the full stack — from polished user-facing products to the systems that power them behind the scenes.
-                    </p>
-                </div>
-
-                {/* Cards */}
-                <div
-                    style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-                        gap: "24px",
-                        alignItems: "stretch",
-                    }}
-                >
-                    {services.map((service, index) => (
-                        <div
-                            key={service.id}
-                            style={{
-                                background: ACCENT_COLORS[index % ACCENT_COLORS.length],
-                                borderRadius: "24px",
-                                border: "3px solid #000",
-                                padding: "clamp(24px, 4vw, 40px)",
-                                position: "relative",
-                                overflow: "hidden",
-                                cursor: "default",
-
-                                opacity: visible ? 1 : 0,
-                                transform: visible ? "translateY(0)" : "translateY(48px)",
-                                transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + index * 0.12}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + index * 0.12}s, box-shadow 250ms ease, translate 250ms ease`,
-
-                                boxShadow: "8px 8px 0px #000",
-                            }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.transform = "translateY(-6px)";
-                                e.currentTarget.style.boxShadow = "12px 16px 0px #000";
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.transform = visible ? "translateY(0)" : "translateY(48px)";
-                                e.currentTarget.style.boxShadow = "8px 8px 0px #000";
-                            }}
-                        >
-                            {/* Large number */}
-                            <div style={{
-                                position: "absolute",
-                                top: "-8px",
-                                right: "24px",
-                                fontFamily: "var(--font-display)",
-                                fontSize: "120px",
-                                fontWeight: 900,
-                                letterSpacing: "-0.06em",
-                                color: "rgba(0,0,0,0.08)",
-                                lineHeight: 1,
-                                userSelect: "none",
-                            }}>
-                                {String(index + 1).padStart(2, "0")}
-                            </div>
-
-                            <div style={{ position: "relative", zIndex: 1 }}>
-                                <span style={{
-                                    display: "inline-block",
-                                    borderRadius: "9999px",
-                                    border: "2px solid rgba(0,0,0,0.3)",
-                                    padding: "6px 16px",
-                                    fontSize: "12px",
-                                    fontWeight: 700,
-                                    letterSpacing: "0.06em",
-                                    textTransform: "uppercase",
-                                    color: "#000",
-                                    marginBottom: "24px",
-                                    background: "rgba(255,255,255,0.4)",
-                                }}>
-                                    {service.label}
-                                </span>
-
-                                <h3 style={{
-                                    fontFamily: "var(--font-display)",
-                                    fontSize: "clamp(26px, 3vw, 34px)",
-                                    fontWeight: 800,
-                                    letterSpacing: "-0.03em",
-                                    lineHeight: 1.1,
-                                    color: "#000",
-                                    marginBottom: "20px",
-                                }}>
-                                    {service.heading}
-                                </h3>
-
-                                <p style={{
-                                    fontSize: "16px",
-                                    lineHeight: 1.7,
-                                    color: "rgba(0,0,0,0.75)",
-                                    fontWeight: 400,
-                                }}>
-                                    {service.body}
-                                </p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
+  useEffect(() => {
+    const rows = listRef.current?.querySelectorAll<HTMLElement>("[data-svc]");
+    if (!rows) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.getAttribute("data-svc")!);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
     );
+    rows.forEach((r) => io.observe(r));
+    return () => io.disconnect();
+  }, []);
+
+  const current = services.find((s) => s.id === active) ?? services[0];
+
+  return (
+    <section id="services" className="services" aria-labelledby="services-title">
+      <div className="wrap">
+        <header className="sec-head">
+          <h2 id="services-title">What we build</h2>
+          <p className="sec-lede">
+            The four things on the plinth, in more detail. They often travel together: the DSA tracker further down
+            is a web platform, a data pipeline and an LLM in one product.
+          </p>
+        </header>
+        <div className="svc-grid">
+          <div className="svc-figure" aria-hidden="true">
+            <img key={current.id} className="svc-img dissolve" src={`/still/obj-${current.object}.png`} width={240} height={240} alt="" />
+          </div>
+          <div className="svc-list" ref={listRef}>
+            {services.map((s) => (
+              <article
+                key={s.id}
+                id={`service-${s.id}`}
+                data-svc={s.id}
+                className={`svc${s.id === active ? " is-active" : ""}`}
+                onMouseEnter={() => setActive(s.id)}
+                aria-labelledby={`svc-${s.id}`}
+              >
+                <img className="svc-thumb" src={`/still/obj-${s.object}-160.png`} width={160} height={160} alt={ALT[s.object]} loading="lazy" />
+                <h3 id={`svc-${s.id}`} className="svc-label">{s.label}</h3>
+                <p className="svc-heading">{s.heading}</p>
+                <p className="svc-body">{s.body}</p>
+                <ul className="stack" aria-label="Typical stack">
+                  {s.stack.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
