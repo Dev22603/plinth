@@ -1,36 +1,43 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Atkinson_Hyperlegible_Next, Doto } from "next/font/google";
+import { meta } from "../lib/data";
 import "./globals.css";
 
-// Display + body font: Outfit (bold, characterful, modern)
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-cabinet",
-  weight: ["400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
+// Archivo: printed legends and headings (width axis for the instrument lettering).
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+// Atkinson Hyperlegible Next: body copy, chosen for legibility at long measures.
+const atkinson = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-atkinson", display: "swap" });
+// Doto: dot-matrix face, used only on readouts.
+const doto = Doto({ subsets: ["latin"], axes: ["ROND"], variable: "--font-doto", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Plinth — Software Built to Scale",
-  description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
+  title: meta.title,
+  description: meta.description,
+  metadataBase: new URL(meta.url),
   openGraph: {
-    title: "Plinth — Software Built to Scale",
-    description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
-    url: "https://plinth.agency",
-    siteName: "Plinth",
-    locale: "en_US",
+    title: meta.title,
+    description: meta.description,
+    url: meta.url,
+    siteName: meta.siteName,
+    locale: "en_CA",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#E4E2DC",
+};
+
+// Runs before paint: lets the hero readout start "powered off" only when motion is allowed.
+const bootScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.boot='1'}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable}`}>
-      <body className={outfit.className}>{children}</body>
+    <html lang="en-CA" className={`${archivo.variable} ${atkinson.variable} ${doto.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
