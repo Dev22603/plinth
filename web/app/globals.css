@@ -1155,6 +1155,9 @@ a {
   .quote--lead {
     grid-row: auto;
   }
+  .quotes {
+    margin-top: 72px;
+  }
   .facts {
     grid-template-columns: minmax(0, 1fr);
   }
