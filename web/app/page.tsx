@@ -1,7 +1,8 @@
 import Navbar from "../components/nav/Navbar";
 import Hero from "../components/sections/Hero";
-import Services from "../components/sections/Services";
+import Layers from "../components/sections/Layers";
 import Work from "../components/sections/Work";
+import Process from "../components/sections/Process";
 import Testimonials from "../components/sections/Testimonials";
 import About from "../components/sections/About";
 import Contact from "../components/sections/Contact";
@@ -12,10 +13,11 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="w-full" style={{ overflowX: "hidden" }}>
+      <main id="main">
         <Hero />
-        <Services />
+        <Layers />
         <Work />
+        <Process />
         {testimonials.show && <Testimonials items={testimonials.items} />}
         <About />
         <Contact />

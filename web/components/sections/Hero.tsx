@@ -1,301 +1,127 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import Plate, { FINAL, GAP, INITIAL } from "../stack/Plate";
+import { LEVEL, ORDER_BOTTOM_UP, Stack } from "../stack/Stack";
+import { ArrowOut } from "../ui/Icons";
+import { contactData, footerData, hero, layersIntro } from "../../lib/data";
 
-const TICKER_ITEMS = [
-    "Full-Stack Engineering",
-    "Flutter Mobile Apps",
-    "Data Pipelines",
-    "API Architecture",
-    "PostgreSQL Design",
-    "Automation Systems",
-    "Next.js Platforms",
-    "LLM Integration",
-    "E-Commerce Builds",
-    "RBAC & Security",
-];
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Floating P coin decorations
-const COINS = [
-    { size: 120, top: "14%", left: "5%", delay: 0, duration: 3.2, rotation: -12, char: "P" },
-    { size: 88, top: "22%", right: "8%", delay: 0.3, duration: 3.8, rotation: 8, char: "L" },
-    { size: 72, bottom: "28%", left: "9%", delay: 0.6, duration: 3.5, rotation: -6, char: "↑" },
-    { size: 96, bottom: "22%", right: "6%", delay: 0.2, duration: 4, rotation: 14, char: "✦" },
-    { size: 60, top: "48%", right: "20%", delay: 0.9, duration: 3.3, rotation: -20, char: "∞" },
-];
+/* Keep in sync with the `pinned` media query in globals.css */
+export const PINNED_QUERY =
+  "(min-width: 1100px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
 
 export default function Hero() {
-    const tickerRef = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
 
-    return (
-        <section
-            id="home"
-            style={{
-                position: "relative",
-                minHeight: "100svh",
-                background: "var(--off-white)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                overflow: "hidden",
-                paddingTop: "80px",
-            }}
-        >
-            {/* Floating Coins — ambient tier 3 animation */}
-            <div
-                className="hidden md:block"
-                style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 0 }}
-                aria-hidden="true"
-            >
-                {COINS.map((coin, i) => (
-                    <motion.div
-                        key={i}
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: 0.4 + i * 0.12, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                        style={{
-                            position: "absolute",
-                            top: coin.top,
-                            left: (coin as any).left,
-                            right: (coin as any).right,
-                            bottom: (coin as any).bottom,
-                            width: coin.size,
-                            height: coin.size,
-                            borderRadius: "9999px",
-                            border: "4px solid #000",
-                            background: i % 2 === 0 ? "#FF90E8" : i % 3 === 0 ? "#F6D800" : "#FF90E8",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            fontSize: coin.size * 0.38,
-                            fontWeight: 900,
-                            fontFamily: "var(--font-display)",
-                            color: "#000",
-                            "--r": `${coin.rotation}deg`,
-                            animationDelay: `${coin.delay}s`,
-                            animationDuration: `${coin.duration}s`,
-                        } as React.CSSProperties}
-                        className="animate-float"
-                    >
-                        {coin.char}
-                    </motion.div>
-                ))}
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(PINNED_QUERY, () => {
+        const q = gsap.utils.selector(root);
+        const plate = ".plate--stage";
+        const stack = q(`${plate} .js-stack`)[0];
+        const layers = ORDER_BOTTOM_UP.map((id) => q(`${plate} .layer[data-part="${id}"]`)[0]);
+        const bottomUp = ["base", ...ORDER_BOTTOM_UP];
+        const leaders = bottomUp.map((id) => q(`${plate} .js-leader[data-for="${id}"]`)[0]);
+        const labels = q(`${plate} .js-label`).reverse(); // rendered top-down
+
+        // drive the stack group's transform attribute directly: no GSAP origin maths on a scaled SVG group
+        const pose = { ...INITIAL };
+        const place = () => stack.setAttribute("transform", `translate(${pose.x} ${pose.y}) scale(${pose.s})`);
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "+=110%",
+            pin: true,
+            scrub: 0.5,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        tl.to(q(".js-hero-copy"), { autoAlpha: 0, y: -48, duration: 0.22, ease: "power1.in" }, 0)
+          .to(pose, { x: FINAL.x, y: FINAL.y, s: FINAL.s, duration: 0.4, ease: "power2.inOut", onUpdate: place }, 0)
+          .to(layers, {
+            y: (i: number) => -LEVEL[ORDER_BOTTOM_UP[i]] * GAP,
+            duration: 0.32,
+            stagger: 0.04,
+            ease: "power2.inOut",
+          }, 0.08)
+          .fromTo(q(`${plate} .js-axis`), { autoAlpha: 0, scaleY: 0 }, { autoAlpha: 1, scaleY: 1, transformOrigin: "50% 100%", duration: 0.3 }, 0.16)
+          .fromTo(q(".js-layers-copy"), { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, duration: 0.2, ease: "power2.out" }, 0.18)
+          .fromTo(leaders, { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, transformOrigin: "0% 50%", duration: 0.12, stagger: 0.04 }, 0.42)
+          .fromTo(labels, { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.12, stagger: 0.04, ease: "power2.out" }, 0.46)
+          .to({}, { duration: 0.26 });
+
+        // "Layers" in the nav: jump to the fully exploded state instead of a hidden section
+        const st = tl.scrollTrigger!;
+        const onClick = (e: MouseEvent) => {
+          const a = (e.target as Element | null)?.closest?.('a[href="#layers"]');
+          if (!a) return;
+          e.preventDefault();
+          window.scrollTo({ top: st.end - window.innerHeight * 0.2, behavior: "smooth" });
+        };
+        document.addEventListener("click", onClick);
+        return () => {
+          document.removeEventListener("click", onClick);
+          Object.assign(pose, INITIAL);
+          place();
+        };
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
+  return (
+    <section id="top" ref={root} className="stage" aria-labelledby="hero-title">
+      <div className="wrap stage__grid">
+        <div className="stage__copy">
+          <div className="stage__hero js-hero-copy">
+            <h1 id="hero-title" className="h1 reveal" style={{ "--d": "80ms" } as React.CSSProperties}>
+              {hero.title}
+            </h1>
+            <p className="lede reveal" style={{ "--d": "260ms" } as React.CSSProperties}>
+              {hero.lede}
+            </p>
+            <div className="stage__actions reveal" style={{ "--d": "420ms" } as React.CSSProperties}>
+              <a className="btn btn--primary" href={contactData.formUrl} target="_blank" rel="noopener noreferrer">
+                {hero.primary}
+                <ArrowOut />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <p className="stage__email">
+                {hero.emailPrefix} <a className="link" href={`mailto:${footerData.email}`}>{footerData.email}</a>
+              </p>
             </div>
-
-            {/* Main content */}
-            <div
-                style={{
-                    position: "relative",
-                    zIndex: 10,
-                    maxWidth: "900px",
-                    width: "100%",
-                    textAlign: "center",
-                    padding: "0 clamp(20px, 5vw, 40px)",
-                }}
-            >
-                {/* Pill badge */}
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                    style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "8px",
-                        borderRadius: "9999px",
-                        border: "2px solid #000",
-                        background: "#000",
-                        padding: "8px 20px",
-                        marginBottom: "40px",
-                        fontSize: "13px",
-                        fontWeight: 600,
-                        letterSpacing: "0.06em",
-                        textTransform: "uppercase",
-                        color: "#FF90E8",
-                        fontFamily: "var(--font-display)",
-                    }}
-                >
-                    <span
-                        style={{
-                            width: "8px",
-                            height: "8px",
-                            borderRadius: "9999px",
-                            background: "#23A094",
-                            display: "inline-block",
-                            animation: "pulse-glow 2s ease-in-out infinite",
-                            boxShadow: "0 0 8px #23A094",
-                        }}
-                    />
-                    Available for new projects
-                </motion.div>
-
-                {/* Headline */}
-                <h1
-                    style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "var(--text-hero)",
-                        fontWeight: 900,
-                        letterSpacing: "-0.04em",
-                        lineHeight: 0.92,
-                        color: "#000",
-                        marginBottom: "32px",
-                    }}
-                >
-                    {["Software", "built to", "scale."].map((line, i) => (
-                        <motion.span
-                            key={i}
-                            initial={{ opacity: 0, y: 48 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{
-                                duration: 0.7,
-                                delay: 0.2 + i * 0.12,
-                                ease: [0.16, 1, 0.3, 1],
-                            }}
-                            style={{
-                                display: "block",
-                                ...(i === 1 ? {
-                                    WebkitTextStroke: "3px #000",
-                                    color: "transparent",
-                                } : {}),
-                            }}
-                        >
-                            {line}
-                        </motion.span>
-                    ))}
-                </h1>
-
-                {/* Subheading */}
-                <motion.p
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.58, ease: [0.16, 1, 0.3, 1] }}
-                    style={{
-                        fontSize: "clamp(17px, 2.5vw, 21px)",
-                        fontWeight: 400,
-                        lineHeight: 1.65,
-                        color: "#000",
-                        maxWidth: "600px",
-                        margin: "0 auto 48px",
-                        opacity: 0.75,
-                    }}
-                >
-                    Full-stack systems, automated pipelines, and apps engineered
-                    by a team that cares deeply about structure.
-                </motion.p>
-
-                {/* CTAs */}
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
-                    style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "16px",
-                        justifyContent: "center",
-                        alignItems: "center",
-                    }}
-                >
-                    <a
-                        href="#work"
-                        className="btn btn-yellow"
-                        style={{ fontSize: "16px", padding: "16px 36px", textDecoration: "none" }}
-                    >
-                        See our work →
-                    </a>
-                    <a
-                        href="#contact"
-                        className="btn btn-outline"
-                        style={{ fontSize: "16px", padding: "16px 36px", textDecoration: "none" }}
-                    >
-                        Start a project
-                    </a>
-                </motion.div>
-
-                {/* Scroll hint */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.2, duration: 0.6 }}
-                    style={{
-                        marginTop: "64px",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        gap: "8px",
-                        color: "#8E8E8E",
-                        fontSize: "12px",
-                        letterSpacing: "0.1em",
-                        textTransform: "uppercase",
-                        fontWeight: 500,
-                    }}
-                >
-                    <div
-                        style={{
-                            width: "1px",
-                            height: "40px",
-                            background: "linear-gradient(to bottom, transparent, #000)",
-                            animation: "float 2s ease-in-out infinite",
-                        }}
-                    />
-                    Scroll
-                </motion.div>
-            </div>
-
-            {/* Marquee ticker strip — anchored to bottom of hero */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 0.6 }}
-                style={{
-                    position: "absolute",
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    background: "#000",
-                    borderTop: "3px solid #000",
-                    height: "52px",
-                    overflow: "hidden",
-                    display: "flex",
-                    alignItems: "center",
-                }}
-                aria-hidden="true"
-            >
-                <div
-                    ref={tickerRef}
-                    className="animate-marquee"
-                    style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0",
-                        whiteSpace: "nowrap",
-                        willChange: "transform",
-                    }}
-                >
-                    {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
-                        <span
-                            key={i}
-                            style={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "24px",
-                                padding: "0 24px",
-                                fontFamily: "var(--font-display)",
-                                fontSize: "13px",
-                                fontWeight: 700,
-                                letterSpacing: "0.06em",
-                                textTransform: "uppercase",
-                                color: i % 5 === 0 ? "#FF90E8" : i % 3 === 0 ? "#F6D800" : "#fff",
-                            }}
-                        >
-                            {item}
-                            <span style={{ color: "#FF90E8", opacity: 0.5 }}>✦</span>
-                        </span>
-                    ))}
-                </div>
-            </motion.div>
-        </section>
-    );
+          </div>
+          <div className="stage__layers-copy js-layers-copy">
+            <h2 className="h2">{layersIntro.title}</h2>
+            <p className="body-lg">{layersIntro.body}</p>
+            <p className="hint">{layersIntro.hint}</p>
+          </div>
+        </div>
+        <div className="stage__figure">
+          <div className="stage__plate">
+            <Plate mode="stage" />
+          </div>
+          <div className="stage__static">
+            <Stack
+              className="stack--hero"
+              drop
+              title="The Plinth stack: interface, logic and API, AI and data layers resting on a foundation"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
