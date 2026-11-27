@@ -1,17 +1,92 @@
 {
   "meta": {
     "siteName": "Plinth",
-    "description": "We build things carefully. For founders and teams who need things done right.",
+    "title": "Plinth | Custom software and AI for founders and small businesses",
+    "description": "Plinth designs and builds web platforms, Flutter mobile apps, data pipelines and AI features for founders and small businesses in Red Deer, Edmonton and remote.",
     "url": "https://plinth.agency",
     "ogImage": "/og-image.png"
+  },
+
+  "hero": {
+    "headline": "Software your business can stand on.",
+    "lede": "Plinth designs and builds web platforms, Flutter mobile apps, data pipelines and AI features for founders and small businesses. We plan the data model and the access rules first, then build the screens on top.",
+    "where": "Based in Red Deer and Edmonton, Alberta. Working with clients anywhere.",
+    "primaryCta": "Start a project",
+    "secondaryCta": "Email us",
+    "notesTitle": "General notes",
+    "notes": [
+      "Data model drawn before the first screen.",
+      "Sign-in and roles checked on the server.",
+      "AI features tested on real examples before launch."
+    ]
+  },
+
+  "drawing": {
+    "title": "Typical build, section A–A",
+    "for": "Founders and small businesses",
+    "site": "Red Deer · Edmonton · Remote",
+    "scale": "NTS",
+    "layers": [
+      { "id": "screens", "label": "Screens", "note": "Web and mobile, one backend" },
+      { "id": "auth", "label": "Auth · roles", "note": "Sign-in and permissions, checked on the server" },
+      { "id": "logic", "label": "Logic · AI", "note": "APIs, business rules, AI services" },
+      { "id": "data", "label": "Data", "note": "PostgreSQL schema, fed by pipelines" }
+    ]
+  },
+
+  "servicesIntro": {
+    "heading": "What we build",
+    "lede": "Every project gets the same base: a planned data model, sign-in and roles checked on the server, and code the next developer can follow. What stands on it depends on what you need."
+  },
+
+  "services": [
+    {
+      "id": "flutter",
+      "label": "Flutter apps",
+      "callout": "Mobile app",
+      "heading": "Mobile apps for iOS and Android from one codebase.",
+      "body": "We design and build Flutter apps, from the first onboarding screen to the data-heavy views your customers or staff use every day. One codebase ships to both app stores, so a fix or a new feature reaches both at once.",
+      "stack": ["Flutter", "Dart", "iOS", "Android"]
+    },
+    {
+      "id": "full-stack",
+      "label": "Full-stack web",
+      "callout": "Web platform",
+      "heading": "Web platforms with the database planned first.",
+      "body": "Customer-facing sites, admin dashboards and internal tools. Next.js on the front, secure APIs behind it, and a PostgreSQL schema designed before the first screen, so the code stays clear for whoever works on it next.",
+      "stack": ["Next.js", "PostgreSQL", "JWT auth", "Role-based access"]
+    },
+    {
+      "id": "data",
+      "label": "Data & automation",
+      "callout": "Pipelines",
+      "heading": "Pipelines that collect and clean your data for you.",
+      "body": "We pull data from where it lives (forms, spreadsheets, third-party APIs), clean it, and store it in a structure you can query and report on. Work someone does by hand every week can run on a schedule instead.",
+      "stack": ["Third-party APIs", "Scheduled jobs", "PostgreSQL", "Reports"]
+    },
+    {
+      "id": "ai",
+      "label": "AI features & agents",
+      "callout": "AI features",
+      "heading": "AI that does one real job in your workflow.",
+      "body": "Assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take the repetitive steps out of a workflow. Each one is built on your data, tested against real cases, and wired into the software you already run.",
+      "stack": ["LLMs", "Your documents", "Structured output", "Test cases"]
+    }
+  ],
+
+  "workIntro": {
+    "heading": "Built from the schema up",
+    "lede": "Two platforms we designed and built end to end, drawn as built. Point at any part of a drawing to read what it does."
   },
 
   "work": [
     {
       "id": "dsa-tracker",
       "label": "DSA Progress Tracker",
-      "project": "Multi-Source DSA Platform",
-      "description": "A centralized platform for tracking coding progress across LeetCode, GeeksforGeeks, and Code360 — with automated dataset generation, LLM-powered query refinement, and a deeply optimized database schema that keeps everything lightning fast.",
+      "project": "Multi-source DSA platform",
+      "drawingTitle": "Data flow, as built",
+      "description": "One place to track coding practice across LeetCode, GeeksforGeeks and Code360, with automated dataset generation, LLM-refined search queries and a relational schema tuned for fast multi-source tracking.",
+      "stack": ["Next.js", "PostgreSQL", "LLM", "Search APIs"],
       "links": {
         "live": null,
         "demo": null
@@ -20,58 +95,50 @@
         "We built a full stack DSA progress tracking platform using Next.js and PostgreSQL. The goal was to centralize problem tracking across LeetCode, GeeksforGeeks, and Code360.",
         "The heavy lifting was in the automated dataset generation. We aggregated sheets using search APIs, refined the queries with an LLM, and extracted company tags directly from extension network responses.",
         "The result is a responsive platform with infinite scroll, detailed modals, and a deeply optimized relational schema to ensure multi-source progress tracking remains fast."
+      ],
+      "parts": [
+        { "id": "sources", "label": "LeetCode · GFG · Code360", "note": "Three sources of problems, tracked in one place.", "para": 0 },
+        { "id": "llm", "label": "LLM", "note": "An LLM refines each search query before it runs.", "para": 1 },
+        { "id": "search", "label": "Search APIs", "note": "Problem sheets gathered automatically through search APIs.", "para": 1 },
+        { "id": "ext", "label": "Extension responses", "note": "Company tags read straight from extension network responses.", "para": 1 },
+        { "id": "db", "label": "PostgreSQL", "note": "Relational schema tuned so multi-source progress stays fast.", "para": 2 },
+        { "id": "app", "label": "Next.js app", "note": "Infinite scroll and detail modals on a responsive UI.", "para": 2 }
       ]
     },
     {
       "id": "ecommerce",
       "label": "E-Commerce",
-      "project": "Admin & Customer Workflows",
-      "description": "A complete e-commerce platform with a customer-facing storefront and a full admin dashboard — secured by JWT authentication, role-based access control, and a PostgreSQL schema built to handle real-world order complexity.",
+      "project": "Admin and customer workflows",
+      "drawingTitle": "Access and schema, as built",
+      "description": "A complete e-commerce platform with a customer storefront and a full admin dashboard, secured by JWT authentication and role-based access control, on a PostgreSQL schema built for real-world order complexity.",
+      "stack": ["PostgreSQL", "JWT", "RBAC", "Admin dashboard"],
       "links": {
         "live": null,
         "demo": null
       },
       "prose": [
-        "We engineered a complete e-commerce platform balancing dedicated Admin Dashboards with smooth Customer-facing workflows.",
+        "We engineered a complete e-commerce platform balancing dedicated admin dashboards with smooth customer-facing workflows.",
         "Security and architecture were the primary focus. We secured access with JWT-based authentication and enforced strict RBAC to prevent sensitive route exposure.",
         "Underneath, the PostgreSQL schema was designed from scratch to ensure referential integrity, supporting everything from cart logic and orders to multi-address user profiles."
+      ],
+      "parts": [
+        { "id": "store", "label": "Storefront", "note": "Customer workflows, from cart to order.", "para": 0 },
+        { "id": "admin", "label": "Admin dashboard", "note": "Dedicated dashboards for the people running the store.", "para": 0 },
+        { "id": "jwt", "label": "JWT sign-in", "note": "Access secured with JWT-based authentication.", "para": 1 },
+        { "id": "rbac", "label": "Role check", "note": "Strict role-based access keeps admin routes away from customers.", "para": 1 },
+        { "id": "schema", "label": "PostgreSQL schema", "note": "Designed from scratch for referential integrity: users, addresses, carts, orders.", "para": 2 }
       ]
-    }
-  ],
-
-  "services": [
-    {
-      "id": "flutter",
-      "label": "Flutter Apps",
-      "heading": "Apps that feel right.",
-      "body": "We design and build cross-platform mobile apps that feel native on every device — from smooth onboarding flows to complex data-driven screens. You get one codebase, iOS and Android, and quality that users actually notice."
-    },
-    {
-      "id": "full-stack",
-      "label": "Full-Stack Web",
-      "heading": "Systems with structure.",
-      "body": "We build web products end to end — fast, responsive frontends paired with secure, scalable backends and well-designed databases. Clean architecture means less tech debt and code your next developer won't resent."
-    },
-    {
-      "id": "data",
-      "label": "Data & Automation",
-      "heading": "Make your data work for you.",
-      "body": "We build pipelines that collect, clean, and structure your data automatically — so you stop doing it by hand. Whether it's integrating third-party sources, automating reports, or building internal tools around your data, we make it just work."
-    },
-    {
-      "id": "ai",
-      "label": "AI Features & Agents",
-      "heading": "AI that does a real job.",
-      "body": "We add AI where it earns its place: assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take the repetitive steps out of a workflow. Built on your data, tested against real cases, and wired into the software you already run."
     }
   ],
 
   "testimonials": {
     "show": true,
+    "heading": "What clients say",
     "items": [
       {
         "id": "t1",
         "quote": "Plinth delivered a rock-solid backend in half the time we expected. The PostgreSQL schema they designed has scaled with zero issues as our user base tripled.",
+        "highlight": "in half the time we expected",
         "name": "Marcus Holt",
         "role": "CTO, Fynlo",
         "initials": "MH"
@@ -79,6 +146,7 @@
       {
         "id": "t2",
         "quote": "We handed them a vague idea and they came back with a working Flutter app in 6 weeks. The attention to API design and security was exactly what we needed.",
+        "highlight": "a working Flutter app in 6 weeks",
         "name": "Priya Nair",
         "role": "Founder, Stackform",
         "initials": "PN"
@@ -86,6 +154,7 @@
       {
         "id": "t3",
         "quote": "The data pipeline they built saves us 20+ hours of manual work every week. They understood our domain quickly and built something genuinely production-ready.",
+        "highlight": "saves us 20+ hours of manual work every week",
         "name": "Jordan Ellis",
         "role": "Head of Ops, Circula",
         "initials": "JE"
@@ -93,10 +162,65 @@
     ]
   },
 
+  "process": {
+    "heading": "How a project runs",
+    "lede": "Five stages, lettered like the revisions on a drawing set. You get something concrete at the end of each.",
+    "steps": [
+      {
+        "rev": "A",
+        "stage": "Talk",
+        "does": "You tell us what you want built, who will use it, and what exists today. We ask questions until we could draw it.",
+        "get": "A clear yes or no on whether we are the right fit."
+      },
+      {
+        "rev": "B",
+        "stage": "Plan",
+        "does": "We write down what gets built first: the data model, the main screens, the access rules, and what can wait.",
+        "get": "A written scope before any code."
+      },
+      {
+        "rev": "C",
+        "stage": "Build",
+        "does": "We build in short rounds and show working software at the end of each one, on your own devices.",
+        "get": "Something you can click through while it grows."
+      },
+      {
+        "rev": "D",
+        "stage": "Launch",
+        "does": "We deploy, move your real data in, and fix what the first real users find.",
+        "get": "A live product and notes on how it fits together."
+      },
+      {
+        "rev": "E",
+        "stage": "Look after",
+        "does": "We stay on to fix, extend and build the next piece on the same base.",
+        "get": "A team that already knows your code."
+      }
+    ]
+  },
+
+  "studio": {
+    "heading": "A small studio in central Alberta",
+    "body": [
+      "Plinth is a small software studio led by an engineer. You work directly with the people who design your data model and write your code.",
+      "We meet clients in person around Red Deer and Edmonton, and work with remote clients over video calls, on Mountain Time."
+    ],
+    "facts": [
+      { "label": "Based", "value": "Red Deer and Edmonton, AB" },
+      { "label": "Time zone", "value": "Mountain Time" },
+      { "label": "Remote", "value": "Yes, by video call" },
+      { "label": "Reply", "value": "Within 24 hours" }
+    ]
+  },
+
   "team": [],
 
   "contact": {
+    "heading": "Tell us what you need built.",
+    "body": "A few lines is enough: what it should do, who will use it, and what exists today.",
     "formUrl": "https://forms.gle/YrLw9kDyqBtEry948",
+    "formLabel": "Start a project",
+    "formHint": "Opens a short Google Form",
     "note": "We'll get back to you within 24 hours."
   },
 
@@ -111,8 +235,9 @@
 
   "footer": {
     "logo": "Plinth",
-    "tagline": "We build scalable software and platforms you can depend on.",
+    "tagline": "Software for founders and small businesses, built from the data model up.",
     "email": "devcodes2206@gmail.com",
-    "copyright": "© 2026 · Plinth Agency"
+    "copyright": "© 2026 Plinth",
+    "colophon": "Drawn in SVG, built with Next.js."
   }
 }
