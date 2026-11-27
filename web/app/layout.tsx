@@ -1,36 +1,46 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Libre_Franklin, Source_Serif_4 } from "next/font/google";
+import { meta } from "../lib/data";
 import "./globals.css";
 
-// Display + body font: Outfit (bold, characterful, modern)
-const outfit = Outfit({
+// Signage: Libre Franklin, a revival of Franklin Gothic, the American museum-signage face.
+const franklin = Libre_Franklin({
   subsets: ["latin"],
-  variable: "--font-cabinet",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-franklin",
+  display: "swap",
+});
+
+// Wall labels and long text: Source Serif 4, with real small caps and optical sizes.
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Plinth — Software Built to Scale",
-  description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
+  metadataBase: new URL(meta.url),
+  title: meta.title,
+  description: meta.description,
   openGraph: {
-    title: "Plinth — Software Built to Scale",
-    description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
-    url: "https://plinth.agency",
-    siteName: "Plinth",
-    locale: "en_US",
+    title: meta.title,
+    description: meta.description,
+    url: meta.url,
+    siteName: meta.siteName,
+    locale: "en_CA",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#f2f2ee",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable}`}>
-      <body className={outfit.className}>{children}</body>
+    <html lang="en" className={`${franklin.variable} ${serif.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

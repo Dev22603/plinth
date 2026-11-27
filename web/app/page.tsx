@@ -1,24 +1,25 @@
 import Navbar from "../components/nav/Navbar";
-import Hero from "../components/sections/Hero";
-import Services from "../components/sections/Services";
-import Work from "../components/sections/Work";
-import Testimonials from "../components/sections/Testimonials";
-import About from "../components/sections/About";
-import Contact from "../components/sections/Contact";
+import Walk from "../components/gallery/Walk";
+import Rooms from "../components/sections/Rooms";
+import Reviews from "../components/sections/Reviews";
+import Visit from "../components/sections/Visit";
+import Commission from "../components/sections/Commission";
 import Footer from "../components/footer/Footer";
 import { testimonials } from "../lib/data";
 
 export default function Home() {
   return (
     <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Navbar />
-      <main className="w-full" style={{ overflowX: "hidden" }}>
-        <Hero />
-        <Services />
-        <Work />
-        {testimonials.show && <Testimonials items={testimonials.items} />}
-        <About />
-        <Contact />
+      <main id="main">
+        <Walk />
+        <Rooms />
+        {testimonials.show && <Reviews items={testimonials.items} />}
+        <Visit />
+        <Commission />
       </main>
       <Footer />
     </>
