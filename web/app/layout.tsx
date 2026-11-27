@@ -1,36 +1,47 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anybody, Familjen_Grotesk } from "next/font/google";
+import { meta } from "../lib/data";
 import "./globals.css";
 
-// Display + body font: Outfit (bold, characterful, modern)
-const outfit = Outfit({
+// Display: Anybody (Etcetera Type Co.), variable wght 100–900 and wdth 50–150.
+// The width axis is what lets every large line hold its column at any weight.
+const anybody = Anybody({
   subsets: ["latin"],
-  variable: "--font-cabinet",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  axes: ["wdth"],
+  variable: "--font-anybody",
+  display: "swap",
+});
+
+// Text: Familjen Grotesk, variable wght 400–700.
+const familjen = Familjen_Grotesk({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-familjen",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Plinth — Software Built to Scale",
-  description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
+  metadataBase: new URL(meta.url),
+  title: meta.title,
+  description: meta.description,
   openGraph: {
-    title: "Plinth — Software Built to Scale",
-    description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
-    url: "https://plinth.agency",
-    siteName: "Plinth",
-    locale: "en_US",
+    title: meta.title,
+    description: meta.description,
+    url: meta.url,
+    siteName: meta.siteName,
+    locale: "en_CA",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#F2F0EB",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable}`}>
-      <body className={outfit.className}>{children}</body>
+    <html lang="en-CA" className={`${anybody.variable} ${familjen.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

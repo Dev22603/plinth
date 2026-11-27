@@ -20,7 +20,8 @@ There is no test suite. Deploys via Netlify (`netlify.toml`, Node 20, `@netlify/
 
 ## Architecture
 
-- **Single page, content-driven.** `app/page.tsx` composes `Navbar`, the section components in `components/sections/` (Hero, Services, Work, Testimonials, About, Contact) and `Footer`. Testimonials render only when `testimonials.show` is true.
-- **All copy lives in `lib/site.config.json`** (meta, work case studies, services, contact, team, testimonials, serviceAreas, social, footer). `lib/data.ts` re-exports slices of it as named exports; components import from `lib/data`, not the JSON directly. To change site content, edit the JSON, not the components. Empty arrays (e.g. `team`) hide their sections.
-- **Styling:** Tailwind v4 with design tokens defined in `app/globals.css` (`@theme` block plus matching `:root` CSS vars, including fonts Cabinet Grotesk / Satoshi via `--font-cabinet` / `--font-satoshi`). Palette is a neo-brutalist pink/yellow/teal/blue on black/white. Small shared primitives are in `components/ui/`.
-- Animations use `motion`. Path alias `@/*` maps to the `web/` root, though existing code uses relative imports.
+- **Single page, content-driven.** `app/page.tsx` composes `Nav`, the sections in `components/` (Hero, Services, Work, Process, Voices, About, Contact) and `Footer`. Voices (testimonials) render only when `testimonials.show` is true.
+- **All copy lives in `lib/site.config.json`** (meta, hero, services, work case studies, process, testimonials, about, contact, social, footer). `lib/data.ts` re-exports slices as named exports; components import from `lib/data`, not the JSON directly. Edit the JSON, not the components.
+- **Type system:** display face Anybody (variable wght + wdth via `next/font/google`), text face Familjen Grotesk. `lib/fit.ts` fits every large `[data-fit]` line to its column by solving the width axis for the current weight; CSS sizes those lines with container units (`calc(100cqw / --R)`) and ships precomputed `--wd` fallbacks. If you change a fitted line's copy, the JS still fits it; update the CSS `--wd` fallback for a clean first paint.
+- **Styling:** plain CSS in `app/globals.css` (Tailwind v4 is imported for preflight). Four colour fields (`data-field="paper|forest|rose|ink"`) set `--bg/--fg/--mute/--hi/--rule` per section.
+- **Motion:** GSAP (ScrollTrigger, SplitText via `lib/gsap.ts`) plus small rAF loops. Everything respects `prefers-reduced-motion`. Relative imports throughout.
