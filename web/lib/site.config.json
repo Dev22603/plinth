@@ -1,9 +1,68 @@
 {
   "meta": {
     "siteName": "Plinth",
-    "description": "We build things carefully. For founders and teams who need things done right.",
+    "title": "Plinth · Custom software and AI features, Red Deer, Alberta",
+    "description": "Plinth is a small software studio in Red Deer, Alberta. We build web platforms, Flutter apps, data pipelines and AI features for founders and growing businesses.",
     "url": "https://plinth.agency",
     "ogImage": "/og-image.png"
+  },
+
+  "hero": {
+    "headline": "Software your business can stand on.",
+    "sub": "Plinth is a small studio in Red Deer, Alberta. We build web platforms, Flutter apps, data pipelines and AI features for founders and growing businesses, and you deal directly with the engineer who writes the code.",
+    "primaryCta": "Start a project",
+    "facts": ["Red Deer · Edmonton · remote", "Replies within 24 hours"]
+  },
+
+  "servicesIntro": {
+    "heading": "What we build",
+    "lede": "Four kinds of software, all on the same groundwork: a data model that fits how your business runs, with logins and permissions planned before the first screen."
+  },
+
+  "services": [
+    {
+      "id": "full-stack",
+      "label": "Web platforms",
+      "heading": "Portals, dashboards and internal tools, front to back.",
+      "body": "We build the interface, the API and the database together, so they fit. Logins and roles are designed in from the start, and the code is laid out so your next developer can find their way around it.",
+      "examples": ["Customer portals", "Admin dashboards", "Booking and order systems", "Internal tools"]
+    },
+    {
+      "id": "flutter",
+      "label": "Flutter apps",
+      "heading": "iOS and Android apps from one codebase.",
+      "body": "We design and build mobile apps in Flutter, from sign-up through to the data-heavy screens people open every day. One codebase ships to both app stores and can share a back end with your web platform.",
+      "examples": ["Customer apps", "Field and staff apps", "Companion apps for a web platform"]
+    },
+    {
+      "id": "data",
+      "label": "Data & automation",
+      "heading": "Stop copying numbers between systems.",
+      "body": "Pipelines that pull data from the tools you already use, clean it, and put it where it's useful: a report, a dashboard, another system. The weekly spreadsheet chore runs on its own.",
+      "examples": ["Third-party integrations", "Scheduled reports", "Data cleanup and migration", "Collectors for sources with no API"]
+    },
+    {
+      "id": "ai",
+      "label": "AI features & agents",
+      "heading": "AI with a specific job to do.",
+      "body": "We add AI where it earns its place: assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take the repetitive steps out of a workflow. Built on your data, tested against real cases, and wired into the software you already run.",
+      "examples": ["Answers from your own documents", "Messy inputs to structured data", "Workflow agents with a person in the loop"],
+      "sample": {
+        "label": "A typical job",
+        "steps": [
+          { "k": "In", "v": "A work order arrives by email as a PDF." },
+          { "k": "Out", "v": "The customer, site, job type and parts list are filled into your system." },
+          { "k": "Check", "v": "Anything it isn't sure about waits for a person to confirm." }
+        ]
+      }
+    }
+  ],
+
+  "workIntro": {
+    "heading": "Read how we built it before you call us.",
+    "lede": "Two platforms, opened up: what each one stands on, what does the work, and what people see.",
+    "closing": "If that's how you'd want your project handled,",
+    "closingCta": "start a project"
   },
 
   "work": [
@@ -11,7 +70,7 @@
       "id": "dsa-tracker",
       "label": "DSA Progress Tracker",
       "project": "Multi-Source DSA Platform",
-      "description": "A centralized platform for tracking coding progress across LeetCode, GeeksforGeeks, and Code360 — with automated dataset generation, LLM-powered query refinement, and a deeply optimized database schema that keeps everything lightning fast.",
+      "description": "One place to track coding practice across LeetCode, GeeksforGeeks and Code360, with an automatically generated dataset, LLM-refined search queries and a relational schema designed to keep multi-source tracking fast.",
       "links": {
         "live": null,
         "demo": null
@@ -19,14 +78,20 @@
       "prose": [
         "We built a full stack DSA progress tracking platform using Next.js and PostgreSQL. The goal was to centralize problem tracking across LeetCode, GeeksforGeeks, and Code360.",
         "The heavy lifting was in the automated dataset generation. We aggregated sheets using search APIs, refined the queries with an LLM, and extracted company tags directly from extension network responses.",
-        "The result is a responsive platform with infinite scroll, detailed modals, and a deeply optimized relational schema to ensure multi-source progress tracking remains fast."
+        "The result is a responsive platform with infinite scroll, detailed modals, and an optimized relational schema to ensure multi-source progress tracking remains fast."
+      ],
+      "materials": ["Next.js", "PostgreSQL", "Search APIs", "An LLM", "Extension network data"],
+      "layers": [
+        { "name": "Interface", "detail": "Next.js · infinite scroll · detail modals" },
+        { "name": "Pipeline", "detail": "Search APIs · LLM query refinement · company tags from extension network responses" },
+        { "name": "Data", "detail": "PostgreSQL · one relational schema for progress across three sources" }
       ]
     },
     {
       "id": "ecommerce",
       "label": "E-Commerce",
       "project": "Admin & Customer Workflows",
-      "description": "A complete e-commerce platform with a customer-facing storefront and a full admin dashboard — secured by JWT authentication, role-based access control, and a PostgreSQL schema built to handle real-world order complexity.",
+      "description": "A customer storefront and a full admin dashboard on one platform, secured by JWT authentication and role-based access control, on a PostgreSQL schema built to handle real-world order complexity.",
       "links": {
         "live": null,
         "demo": null
@@ -35,39 +100,50 @@
         "We engineered a complete e-commerce platform balancing dedicated Admin Dashboards with smooth Customer-facing workflows.",
         "Security and architecture were the primary focus. We secured access with JWT-based authentication and enforced strict RBAC to prevent sensitive route exposure.",
         "Underneath, the PostgreSQL schema was designed from scratch to ensure referential integrity, supporting everything from cart logic and orders to multi-address user profiles."
+      ],
+      "materials": ["PostgreSQL", "JWT authentication", "Role-based access control"],
+      "layers": [
+        { "name": "Interface", "parts": ["Customer storefront", "Admin dashboard"] },
+        { "name": "Access", "detail": "JWT authentication · role-based access control" },
+        { "name": "Data", "detail": "PostgreSQL · referential integrity · carts, orders, multi-address profiles" }
       ]
     }
   ],
 
-  "services": [
-    {
-      "id": "flutter",
-      "label": "Flutter Apps",
-      "heading": "Apps that feel right.",
-      "body": "We design and build cross-platform mobile apps that feel native on every device — from smooth onboarding flows to complex data-driven screens. You get one codebase, iOS and Android, and quality that users actually notice."
-    },
-    {
-      "id": "full-stack",
-      "label": "Full-Stack Web",
-      "heading": "Systems with structure.",
-      "body": "We build web products end to end — fast, responsive frontends paired with secure, scalable backends and well-designed databases. Clean architecture means less tech debt and code your next developer won't resent."
-    },
-    {
-      "id": "data",
-      "label": "Data & Automation",
-      "heading": "Make your data work for you.",
-      "body": "We build pipelines that collect, clean, and structure your data automatically — so you stop doing it by hand. Whether it's integrating third-party sources, automating reports, or building internal tools around your data, we make it just work."
-    },
-    {
-      "id": "ai",
-      "label": "AI Features & Agents",
-      "heading": "AI that does a real job.",
-      "body": "We add AI where it earns its place: assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take the repetitive steps out of a workflow. Built on your data, tested against real cases, and wired into the software you already run."
-    }
-  ],
+  "process": {
+    "heading": "How a project runs",
+    "lede": "Four steps, in this order. Each one ends with something in your hands.",
+    "steps": [
+      {
+        "id": "talk",
+        "name": "Talk",
+        "body": "Tell us what you need built, or what your team still does by hand. We reply within 24 hours and say plainly whether we're the right fit.",
+        "gives": "A straight answer"
+      },
+      {
+        "id": "scope",
+        "name": "Scope",
+        "body": "We map the workflow and the data, test the riskiest part first, and write down what we'll build and in what order.",
+        "gives": "A written plan"
+      },
+      {
+        "id": "build",
+        "name": "Build",
+        "body": "We build in phases on a schema designed up front. You see working software at the end of each phase.",
+        "gives": "Working software, phase by phase"
+      },
+      {
+        "id": "launch",
+        "name": "Launch and look after",
+        "body": "We deploy, watch it under real use and fix what real users find. Then we keep it running, or hand it to your team with notes.",
+        "gives": "A live product and someone to call"
+      }
+    ]
+  },
 
   "testimonials": {
     "show": true,
+    "heading": "What clients said",
     "items": [
       {
         "id": "t1",
@@ -93,9 +169,22 @@
     ]
   },
 
+  "studio": {
+    "heading": "A small studio in Central Alberta",
+    "paragraphs": [
+      "Plinth is based in Red Deer and works with businesses in Red Deer and Edmonton, in person when that helps. Clients elsewhere work with us remotely, on Mountain Time.",
+      "The studio is led by its founding engineer, so the person who scopes your project is the person who builds it. Expect direct answers, written plans, and code your next developer won't resent."
+    ],
+    "linkedinLabel": "The founder on LinkedIn",
+    "corridor": "About 150 km apart on Highway 2"
+  },
+
   "team": [],
 
   "contact": {
+    "heading": "Start a project.",
+    "body": "Tell us what you need built, or send the messy version: the spreadsheet, the email thread, your rough notes.",
+    "formLabel": "Open the project form",
     "formUrl": "https://forms.gle/YrLw9kDyqBtEry948",
     "note": "We'll get back to you within 24 hours."
   },
@@ -111,8 +200,8 @@
 
   "footer": {
     "logo": "Plinth",
-    "tagline": "We build scalable software and platforms you can depend on.",
+    "tagline": "Custom software and AI features for businesses in Red Deer, Edmonton and beyond.",
     "email": "devcodes2206@gmail.com",
-    "copyright": "© 2026 · Plinth Agency"
+    "copyright": "© 2026 Plinth"
   }
 }

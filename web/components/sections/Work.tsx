@@ -1,243 +1,76 @@
-"use client";
+import { caseStudies, contactData, workIntro } from "../../lib/data";
 
-import { useRef, useEffect, useState } from "react";
-import { caseStudies } from "../../lib/data";
+type Layer = { name: string; detail?: string; parts?: string[] };
+
+const WIDTHS = ["72%", "86%", "100%"]; // top → base: each build drawn standing on its data
+
+function Elevation({ layers, title }: { layers: Layer[]; title: string }) {
+  return (
+    <figure className="elev m-0 w-full" role="img" aria-label={`How ${title} is put together: ${layers.map((l) => `${l.name}, ${l.detail ?? l.parts?.join(" and ")}`).join("; ")}.`}>
+      {layers.map((l, i) => {
+        const base = i === layers.length - 1;
+        if (l.parts) {
+          return (
+            <div key={l.name} className="flex gap-3" style={{ width: WIDTHS[i] }}>
+              {l.parts.map((p) => (
+                <div key={p} className="elev__slab flex-1">
+                  <p className="label m-0 text-[var(--ink-2)]">{l.name}</p>
+                  <p className="m-0 mt-2 font-[family-name:var(--font-display)] [font-stretch:112.5%] font-semibold leading-tight">{p}</p>
+                </div>
+              ))}
+            </div>
+          );
+        }
+        return (
+          <div key={l.name} className={`elev__slab ${base ? "elev__slab--base" : ""}`} style={{ width: WIDTHS[i] }}>
+            <p className="label m-0 text-[var(--ink-2)]">{l.name}</p>
+            <p className="m-0 mt-2 text-[0.98rem] leading-snug">{l.detail}</p>
+          </div>
+        );
+      })}
+      <div className="elev__ground" aria-hidden="true" />
+    </figure>
+  );
+}
 
 export default function Work() {
-    const sectionRef = useRef<HTMLElement>(null);
-    const [visible, setVisible] = useState(false);
+  return (
+    <section id="work" aria-labelledby="work-title" className="course course--deep">
+      <div className="joint" aria-hidden="true" />
+      <div className="wrap pt-[clamp(88px,12vw,168px)] pb-[clamp(72px,9vw,128px)]">
+        <header className="grid gap-y-6 lg:grid-cols-12 lg:gap-x-10 items-end">
+          <h2 id="work-title" className="h2 lg:col-span-8 max-w-[16ch]">{workIntro.heading}</h2>
+          <p className="lg:col-span-4 m-0 text-[1.1rem] leading-[1.55]">{workIntro.lede}</p>
+        </header>
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
-            { threshold: 0.05 }
-        );
-        if (sectionRef.current) observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <section
-            id="work"
-            ref={sectionRef}
-            style={{
-                background: "var(--off-white)",
-                padding: "clamp(64px, 10vw, 120px) 0",
-                borderTop: "4px solid #000",
-            }}
-        >
-            <div className="container">
-                {/* Header */}
-                <div
-                    style={{
-                        opacity: visible ? 1 : 0,
-                        transform: visible ? "translateY(0)" : "translateY(32px)",
-                        transition: "opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)",
-                        marginBottom: "clamp(48px, 6vw, 80px)",
-                    }}
-                >
-                    <p style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "12px",
-                        fontWeight: 700,
-                        letterSpacing: "0.1em",
-                        textTransform: "uppercase",
-                        color: "var(--teal)",
-                        marginBottom: "16px",
-                    }}>
-                        Selected projects
-                    </p>
-                    <h2 style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "var(--text-display)",
-                        fontWeight: 900,
-                        letterSpacing: "-0.04em",
-                        lineHeight: 0.95,
-                        color: "#000",
-                    }}>
-                        Things we&apos;ve<br />
-                        <span style={{ color: "var(--teal)" }}>actually built.</span>
-                    </h2>
+        {caseStudies.map((c, idx) => {
+          const flip = idx % 2 === 1;
+          return (
+            <article key={c.id} aria-labelledby={`${c.id}-title`} className="mt-[clamp(64px,8vw,120px)] grid gap-y-12 lg:grid-cols-12 lg:gap-x-10 items-start">
+              <div className={`lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""} lg:sticky lg:top-[120px]`}>
+                <Elevation layers={c.layers as Layer[]} title={c.project} />
+              </div>
+              <div className={`lg:col-span-6 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-7"}`}>
+                <p className="label m-0">{c.label}</p>
+                <h3 id={`${c.id}-title`} className="display m-0 mt-4 text-[clamp(2rem,3.6vw,3.3rem)] leading-[0.98]">{c.project}</h3>
+                <p className="lede mt-6 mb-0">{c.description}</p>
+                <div className="mt-8 grid gap-5 text-[1.02rem]">
+                  {c.prose.map((p, i) => <p key={i} className="m-0 max-w-[36em]">{p}</p>)}
                 </div>
+                <dl className="mt-9 m-0 pt-5 border-t border-black/15 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 items-baseline">
+                  <dt className="label">Materials</dt>
+                  <dd className="m-0">{c.materials.join(", ")}</dd>
+                </dl>
+              </div>
+            </article>
+          );
+        })}
 
-                {/* Project cards */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
-                    {caseStudies.map((study, index) => (
-                        <div
-                            key={study.id}
-                            style={{
-                                background: "#fff",
-                                borderRadius: "24px",
-                                border: "3px solid #000",
-                                overflow: "hidden",
-                                boxShadow: "8px 8px 0px #000",
-                                opacity: visible ? 1 : 0,
-                                transform: visible ? "translateY(0)" : "translateY(56px)",
-                                transition: `opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + index * 0.15}s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + index * 0.15}s`,
-                            }}
-                        >
-                            {/* Header bar */}
-                            <div style={{
-                                background: index % 2 === 0 ? "#F6D800" : "#FF90E8",
-                                borderBottom: "3px solid #000",
-                                padding: "clamp(20px, 3vw, 32px) clamp(24px, 4vw, 48px)",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "space-between",
-                                flexWrap: "wrap",
-                                gap: "16px",
-                            }}>
-                                <div>
-                                    <span style={{
-                                        display: "inline-block",
-                                        borderRadius: "9999px",
-                                        border: "2px solid #000",
-                                        background: "#fff",
-                                        padding: "4px 14px",
-                                        fontSize: "12px",
-                                        fontWeight: 700,
-                                        letterSpacing: "0.04em",
-                                        textTransform: "uppercase",
-                                        color: "#000",
-                                        marginBottom: "12px",
-                                        transform: "rotate(-1deg)",
-                                    }}>
-                                        {study.label}
-                                    </span>
-                                    <h3 style={{
-                                        fontFamily: "var(--font-display)",
-                                        fontSize: "clamp(22px, 3vw, 32px)",
-                                        fontWeight: 900,
-                                        letterSpacing: "-0.03em",
-                                        lineHeight: 1.1,
-                                        color: "#000",
-                                    }}>
-                                        {study.project}
-                                    </h3>
-                                </div>
-
-                                {/* Index number */}
-                                <span style={{
-                                    fontFamily: "var(--font-display)",
-                                    fontSize: "64px",
-                                    fontWeight: 900,
-                                    letterSpacing: "-0.06em",
-                                    color: "rgba(0,0,0,0.15)",
-                                    lineHeight: 1,
-                                }}>
-                                    {String(index + 1).padStart(2, "0")}
-                                </span>
-                            </div>
-
-                            {/* Body */}
-                            <div style={{
-                                display: "grid",
-                                gridTemplateColumns: "minmax(0,5fr) minmax(0,7fr)",
-                            }}
-                                className="work-body"
-                            >
-                                {/* Left — description + links */}
-                                <div style={{
-                                    padding: "clamp(24px, 4vw, 48px)",
-                                    borderRight: "3px solid #E5E5E5",
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    justifyContent: "space-between",
-                                    gap: "32px",
-                                }}>
-                                    <p style={{
-                                        fontSize: "clamp(15px, 1.5vw, 18px)",
-                                        lineHeight: 1.7,
-                                        color: "#000",
-                                        fontWeight: 400,
-                                    }}>
-                                        {study.description}
-                                    </p>
-
-                                    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                                        {study.links.live && (
-                                            <a
-                                                href={study.links.live}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="btn btn-teal"
-                                                style={{ textDecoration: "none", fontSize: "14px" }}
-                                            >
-                                                View live product →
-                                            </a>
-                                        )}
-                                        {study.links.demo && (
-                                            <a
-                                                href={study.links.demo}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="btn"
-                                                style={{
-                                                    background: "#FF90E8",
-                                                    color: "#000",
-                                                    borderColor: "#000",
-                                                    textDecoration: "none",
-                                                    fontSize: "14px",
-                                                }}
-                                            >
-                                                ▶ Watch demo
-                                            </a>
-                                        )}
-                                        {!study.links.live && !study.links.demo && (
-                                            <span style={{
-                                                display: "inline-block",
-                                                borderRadius: "9999px",
-                                                border: "2px dashed #E5E5E5",
-                                                padding: "12px 24px",
-                                                fontSize: "14px",
-                                                fontWeight: 600,
-                                                color: "#8E8E8E",
-                                                textAlign: "center",
-                                            }}>
-                                                Demo coming soon
-                                            </span>
-                                        )}
-                                    </div>
-                                </div>
-
-                                {/* Right — prose */}
-                                <div style={{
-                                    padding: "clamp(24px, 4vw, 48px)",
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    gap: "20px",
-                                }}>
-                                    {study.prose.map((para: string, i: number) => (
-                                        <p
-                                            key={i}
-                                            style={{
-                                                fontSize: "clamp(15px, 1.5vw, 17px)",
-                                                lineHeight: 1.75,
-                                                color: i === 0 ? "#000" : "#555",
-                                                fontWeight: i === 0 ? 500 : 400,
-                                            }}
-                                        >
-                                            {para}
-                                        </p>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            <style>{`
-                @media (max-width: 768px) {
-                    .work-body {
-                        grid-template-columns: 1fr !important;
-                    }
-                    .work-body > div:first-child {
-                        border-right: none !important;
-                        border-bottom: 3px solid #E5E5E5;
-                    }
-                }
-            `}</style>
-        </section>
-    );
+        <p className="mt-[clamp(72px,9vw,120px)] mb-0 font-[family-name:var(--font-display)] [font-stretch:112.5%] font-medium text-[clamp(1.3rem,2vw,1.7rem)] leading-snug tracking-[-0.01em] max-w-[34ch]">
+          {workIntro.closing}{" "}
+          <a href={contactData.formUrl} target="_blank" rel="noopener noreferrer" className="link">{workIntro.closingCta}</a>.
+        </p>
+      </div>
+    </section>
+  );
 }

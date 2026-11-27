@@ -1,36 +1,47 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Literata } from "next/font/google";
 import "./globals.css";
+import { meta } from "../lib/data";
 
-// Display + body font: Outfit (bold, characterful, modern)
-const outfit = Outfit({
+// Display + UI: Archivo on its width axis (semi-expanded for headings, expanded for small labels).
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-cabinet",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+// Reading text: Literata, optical sizes, with italics for quotations.
+const literata = Literata({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-literata",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Plinth — Software Built to Scale",
-  description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
+  title: meta.title,
+  description: meta.description,
+  metadataBase: new URL(meta.url),
   openGraph: {
-    title: "Plinth — Software Built to Scale",
-    description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
-    url: "https://plinth.agency",
-    siteName: "Plinth",
-    locale: "en_US",
+    title: meta.title,
+    description: meta.description,
+    url: meta.url,
+    siteName: meta.siteName,
+    locale: "en_CA",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#cbc8c1",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable}`}>
-      <body className={outfit.className}>{children}</body>
+    <html lang="en-CA" className={`${archivo.variable} ${literata.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
