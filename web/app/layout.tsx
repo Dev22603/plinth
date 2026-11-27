@@ -1,36 +1,53 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Radio_Canada } from "next/font/google";
+import { meta } from "../lib/data";
 import "./globals.css";
 
-// Display + body font: Outfit (bold, characterful, modern)
-const outfit = Outfit({
+// Display: Archivo on its width axis (expanded for horizon-wide headlines,
+// condensed for elevator lettering). Body: Radio Canada, drawn for Canada's
+// public broadcaster.
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-cabinet",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+const radio = Radio_Canada({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-radio",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Plinth — Software Built to Scale",
-  description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
+  title: meta.title,
+  description: meta.description,
+  metadataBase: new URL(meta.url),
   openGraph: {
-    title: "Plinth — Software Built to Scale",
-    description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
-    url: "https://plinth.agency",
-    siteName: "Plinth",
-    locale: "en_US",
+    title: meta.title,
+    description: meta.description,
+    url: meta.url,
+    siteName: meta.siteName,
+    locale: "en_CA",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#8fa8ba",
+};
+
+// Marks the page as live-sky before first paint, so sections drop their
+// static fallback skies only when the scroll engine can take over.
+const LIVE = "document.documentElement.classList.add('sky-live')";
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable}`}>
-      <body className={outfit.className}>{children}</body>
+    <html lang="en-CA" className={`${archivo.variable} ${radio.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LIVE }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,0 +1,96 @@
+{
+  "ink": {
+    "dark": "#111a21",
+    "light": "#f4eee2"
+  },
+  "palettes": {
+    "predawn": {
+      "top": "#6c8296",
+      "mid": "#a3a4a8",
+      "low": "#d8ad8e",
+      "sun": "#f2c9a0",
+      "sunX": 79,
+      "sunY": 70,
+      "stars": 0.15,
+      "label": "Before dawn",
+      "ink": "dark"
+    },
+    "dawn": {
+      "top": "#8fa8ba",
+      "mid": "#c9c8c3",
+      "low": "#f0cda6",
+      "sun": "#f9dfb4",
+      "sunX": 79,
+      "sunY": 54,
+      "stars": 0,
+      "label": "Dawn",
+      "ink": "dark"
+    },
+    "noon": {
+      "top": "#4d8fc5",
+      "mid": "#8dbadb",
+      "low": "#d3e7ee",
+      "sun": "#fff5dc",
+      "sunX": 72,
+      "sunY": -14,
+      "stars": 0,
+      "label": "Noon",
+      "ink": "dark"
+    },
+    "afternoon": {
+      "top": "#6aa3cf",
+      "mid": "#a9c9de",
+      "low": "#efe2c2",
+      "sun": "#fff0c8",
+      "sunX": 50,
+      "sunY": -16,
+      "stars": 0,
+      "label": "Afternoon",
+      "ink": "dark"
+    },
+    "golden": {
+      "top": "#8eabbd",
+      "mid": "#dcc49e",
+      "low": "#f2ae66",
+      "sun": "#fbc86e",
+      "sunX": 30,
+      "sunY": -12,
+      "stars": 0,
+      "label": "Golden hour",
+      "ink": "dark"
+    },
+    "sunset": {
+      "top": "#50627f",
+      "mid": "#b9805c",
+      "low": "#e06c3c",
+      "sun": "#ef6a33",
+      "sunX": 19,
+      "sunY": 62,
+      "stars": 0,
+      "label": "Sunset",
+      "ink": "none"
+    },
+    "dusk": {
+      "top": "#14273f",
+      "mid": "#24384f",
+      "low": "#6a3d2a",
+      "sun": "#c5532a",
+      "sunX": 15,
+      "sunY": 180,
+      "stars": 0.3,
+      "label": "Dusk",
+      "ink": "light"
+    },
+    "night": {
+      "top": "#060b13",
+      "mid": "#0b1626",
+      "low": "#152337",
+      "sun": "#c5532a",
+      "sunX": 12,
+      "sunY": 200,
+      "stars": 1,
+      "label": "Night",
+      "ink": "light"
+    }
+  }
+}
