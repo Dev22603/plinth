@@ -1,14 +1,19 @@
 import config from "./site.config.json";
 
-// ─── Data-driven exports (source: site.config.json) ───────────────────────
-export const caseStudies = config.work;          // project case studies
-export const services = config.services;         // service offerings
-export const contactData = config.contact;       // email + note
-export const team = config.team;                 // team members (empty = hidden)
-export const testimonials = config.testimonials; // { show: bool, items: [] }
-export const serviceAreas = config.serviceAreas; // cities we serve
-export const socialLinks = config.social;        // github, linkedin, etc.
-export const footerData = config.footer;         // logo, tagline, email, copyright
+// Data-driven exports (source: site.config.json). Components import from here, not the JSON.
+export const meta = config.meta;
+export const hero = config.hero;
+export const caseStudies = config.work;
+export const services = config.services;
+export const processData = config.process;
+export const about = config.about;
+export const contactData = config.contact;
+export const team = config.team;
+export const testimonials = config.testimonials;
+export const serviceAreas = config.serviceAreas;
+export const socialLinks = config.social;
+export const colophon = config.colophon;
+export const footerData = config.footer;
 
 export const siteConfig = config;
 export default config;
