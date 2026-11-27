@@ -1,0 +1,86 @@
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding-block: var(--sec-pad);
+}
+
+.about__text h2 {
+  margin-bottom: 24px;
+}
+
+.about__text p {
+  max-width: 34em;
+  font-size: 18px;
+}
+
+.about__text p + p {
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+
+.about__places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+.about__places li {
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.about__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+}
+
+.about__map {
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
+  overflow: visible;
+}
+
+.about__map polygon {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.about__map circle {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.about__map line {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 2;
+}
+
+.about__map text {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about__map {
+    max-width: 260px;
+  }
+}

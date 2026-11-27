@@ -1,0 +1,170 @@
+.process {
+  padding-block: var(--sec-pad);
+}
+
+.process__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 48px;
+}
+
+.process__head p {
+  max-width: 26em;
+  color: var(--ink-2);
+}
+
+.graph {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  margin-top: clamp(48px, 6vw, 80px);
+  list-style: none;
+}
+
+/* why: one line runs through every step, like a branch in a commit graph.
+   It is drawn once when it scrolls into view, then never moves again. */
+.graph::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+.graph__step {
+  position: relative;
+}
+
+.graph__node {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.graph__step:last-child .graph__node {
+  background: var(--mark);
+}
+
+.graph__n {
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.graph h3 {
+  margin-top: 4px;
+  font-size: clamp(22px, 1.9vw, 28px);
+}
+
+.graph__body {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.graph__get {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.graph__get span {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+[data-inview="armed"] .graph::before {
+  transform: scaleX(0);
+}
+
+[data-inview="armed"] .graph__node {
+  transform: scale(0);
+}
+
+[data-inview="in"] .graph::before {
+  animation: graph-draw 1100ms var(--ease-out) both;
+}
+
+[data-inview="in"] .graph__node {
+  animation: graph-node 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 170ms + 120ms);
+}
+
+@keyframes graph-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes graph-node {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1000px) {
+  .graph {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-left: 40px;
+  }
+
+  .graph::before {
+    left: 8px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    height: auto;
+    transform-origin: center top;
+  }
+
+  .graph__node {
+    position: absolute;
+    left: -40px;
+    top: 2px;
+  }
+
+  .graph__n {
+    margin-top: 0;
+  }
+
+  [data-inview="armed"] .graph::before {
+    transform: scaleY(0);
+  }
+
+  [data-inview="in"] .graph::before {
+    animation-name: graph-draw-down;
+  }
+}
+
+@keyframes graph-draw-down {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

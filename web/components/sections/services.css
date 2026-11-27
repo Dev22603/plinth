@@ -1,0 +1,117 @@
+.services {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 5vw, 80px);
+  padding-block: var(--sec-pad);
+}
+
+/* why: the heading stays in view while the four services scroll past,
+   so the red and green legend is always next to the lines it explains. */
+.services__head {
+  position: sticky;
+  top: calc(var(--nav-h) + 32px);
+  align-self: start;
+}
+
+.services__head p {
+  margin-top: 20px;
+  max-width: 30em;
+  color: var(--ink-2);
+}
+
+.services__list {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.svc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px clamp(24px, 3vw, 48px);
+  padding-block: clamp(28px, 3.5vw, 44px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.svc h3 {
+  font-size: clamp(26px, 2.3vw, 34px);
+}
+
+.svc__lead {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.svc__body {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.svc__diff {
+  align-self: start;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.svc__line {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  padding: 14px 16px 14px 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.svc__line--del {
+  background: var(--del-bg);
+}
+
+.svc__line--add {
+  background: var(--add-bg);
+  border-top: 1px solid var(--surface);
+}
+
+.svc__sign {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-align: center;
+}
+
+.svc__line--del .svc__sign {
+  color: var(--del);
+}
+
+.svc__line--add .svc__sign {
+  color: var(--add);
+}
+
+/* why: on hover the chore gets struck out, the way a reviewer would.
+   The line is drawn with a background, so it can grow from left to right. */
+.svc__strike {
+  background: linear-gradient(var(--del), var(--del)) no-repeat 0 55% / 0% 1.5px;
+  transition: background-size 520ms var(--ease-out);
+}
+
+.svc:hover .svc__strike,
+.svc:focus-within .svc__strike {
+  background-size: 100% 1.5px;
+}
+
+@media (max-width: 1100px) {
+  .svc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services__head {
+    position: static;
+  }
+}

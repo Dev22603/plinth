@@ -1,0 +1,261 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(40px, 5vw, 72px);
+  align-items: center;
+  min-height: calc(100svh - var(--nav-h) - var(--tab-h));
+  padding-block: clamp(40px, 6vh, 80px);
+}
+
+.hero__title {
+  font-size: clamp(44px, 5.5vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  max-width: 13ch;
+}
+
+.hero__title .w {
+  display: inline-block;
+}
+
+/* why: a highlighter stroke, drawn as a solid band behind the lower half
+   of the words. It is a background on a <mark>, so the text stays text. */
+.hero__mark {
+  color: inherit;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 88% / 100% 0.46em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.04em;
+}
+
+.hero__sub {
+  margin-top: clamp(24px, 3vh, 36px);
+  max-width: 34em;
+  font-size: clamp(18px, 1.35vw, 20px);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: clamp(28px, 4vh, 44px);
+}
+
+.hero__email {
+  font-size: 16px;
+}
+
+/* ─── The diff ─────────────────────────────────────────── */
+
+.diff {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -28px rgb(21 23 26 / 0.35);
+}
+
+.diff__tab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--rule);
+  font-size: 12.5px;
+}
+
+.diff__file {
+  color: var(--ink);
+}
+
+.diff__plus {
+  color: var(--add);
+}
+
+.diff__minus {
+  color: var(--del);
+}
+
+.diff__hunk {
+  padding: 6px 16px;
+  color: var(--tag);
+  background: #eef1f8;
+  font-size: 12.5px;
+}
+
+.diff__lines {
+  list-style: none;
+  padding: 6px 0;
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: 2.6rem 1.1rem minmax(0, 1fr);
+  padding-right: 16px;
+  line-height: 1.65;
+  transition: background-color 160ms ease;
+}
+
+.dl__n {
+  color: var(--muted);
+  text-align: right;
+  padding-right: 10px;
+  user-select: none;
+}
+
+.dl__sign {
+  color: var(--add);
+  user-select: none;
+}
+
+.dl__code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 1.65em;
+}
+
+.dl--add {
+  background: var(--add-bg);
+}
+
+.dl--add .dl__n {
+  color: var(--add);
+}
+
+.diff__hint {
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* why: pointing at a line lights the element it draws, and the reverse.
+   Each pair shares a data-k name; :has() connects them with no script. */
+.hero:has(.dl[data-k="headline"]:hover) .hero__title,
+.hero:has(.dl[data-k="highlight"]:hover) .hero__mark,
+.hero:has(.dl[data-k="sub"]:hover) .hero__sub,
+.hero:has(.dl[data-k="cta"]:hover) .hero__actions {
+  outline: 1.5px dashed var(--tag);
+  outline-offset: 8px;
+  border-radius: 2px;
+}
+
+.hero:has(.hero__title:hover) .dl[data-k="headline"],
+.hero:has(.hero__mark:hover) .dl[data-k="highlight"],
+.hero:has(.hero__sub:hover) .dl[data-k="sub"],
+.hero:has(.hero__actions:hover) .dl[data-k="cta"],
+.dl[data-k]:hover {
+  background: var(--mark-soft);
+}
+
+/* ─── Load: the patch applies, and the page follows ────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .dl--add {
+    animation: dl-apply 560ms var(--ease-out) both;
+    animation-delay: calc(140ms + var(--d) * 140ms);
+  }
+
+  .hero__title .w {
+    animation: word-in 720ms var(--ease-out) both;
+    animation-delay: calc(460ms + var(--i) * 55ms);
+  }
+
+  .hero__mark {
+    animation: mark-in 640ms var(--ease-out) 1020ms both;
+  }
+
+  .hero__sub {
+    animation: rise 720ms var(--ease-out) 740ms both;
+  }
+
+  .hero__actions {
+    animation: rise 720ms var(--ease-out) 880ms both;
+  }
+
+  .diff__hint {
+    animation: rise 600ms var(--ease-out) 1300ms both;
+  }
+}
+
+@keyframes dl-apply {
+  from {
+    clip-path: inset(0 100% 0 0);
+    background-color: var(--mark);
+  }
+  55% {
+    background-color: var(--mark-soft);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    background-color: var(--add-bg);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.28em);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes mark-in {
+  from {
+    background-size: 0% 0.46em;
+  }
+  to {
+    background-size: 100% 0.46em;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-block: 32px 56px;
+  }
+
+  .hero__title {
+    max-width: 12ch;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .diff {
+    font-size: 12px;
+  }
+
+  .dl {
+    grid-template-columns: 2.1rem 0.9rem minmax(0, 1fr);
+    padding-right: 10px;
+  }
+}

@@ -1,0 +1,55 @@
+.craft {
+  padding-block: var(--sec-pad);
+}
+
+.craft__head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 24px clamp(32px, 5vw, 80px);
+  align-items: end;
+}
+
+.craft__head h2 {
+  max-width: 12ch;
+}
+
+.craft__body p + p {
+  margin-top: 14px;
+}
+
+.craft__body p {
+  color: var(--ink-2);
+}
+
+/* why: the panel uses the same code view as every section's Source
+   switch, so what you see here is exactly what the switch will show. */
+.craft__panel {
+  margin-top: clamp(40px, 5vw, 64px);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.craft__file {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 10px 16px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.craft__file span:first-child {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .craft__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
