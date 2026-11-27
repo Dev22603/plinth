@@ -1,26 +1,32 @@
-import Navbar from "../components/nav/Navbar";
-import Hero from "../components/sections/Hero";
-import Services from "../components/sections/Services";
-import Work from "../components/sections/Work";
-import Testimonials from "../components/sections/Testimonials";
-import About from "../components/sections/About";
-import Contact from "../components/sections/Contact";
-import Footer from "../components/footer/Footer";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
+import CanvasStage from "../components/canvas/CanvasStage";
+import HeroCluster from "../components/clusters/HeroCluster";
+import ServicesCluster from "../components/clusters/ServicesCluster";
+import WorkCluster from "../components/clusters/WorkCluster";
+import ClientsCluster from "../components/clusters/ClientsCluster";
+import AboutCluster from "../components/clusters/AboutCluster";
+import StartCluster from "../components/clusters/StartCluster";
 import { testimonials } from "../lib/data";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main className="w-full" style={{ overflowX: "hidden" }}>
-        <Hero />
-        <Services />
-        <Work />
-        {testimonials.show && <Testimonials items={testimonials.items} />}
-        <About />
-        <Contact />
-      </main>
-      <Footer />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Nav />
+      <CanvasStage count={6}>
+        <main id="main" tabIndex={-1}>
+          <HeroCluster />
+          <ServicesCluster />
+          <WorkCluster />
+          {testimonials.show && <ClientsCluster />}
+          <AboutCluster />
+          <StartCluster />
+        </main>
+        <Footer />
+      </CanvasStage>
     </>
   );
 }

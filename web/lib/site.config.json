@@ -1,108 +1,251 @@
 {
   "meta": {
     "siteName": "Plinth",
-    "description": "We build things carefully. For founders and teams who need things done right.",
+    "title": "Plinth · Custom software and AI · Red Deer and Edmonton",
+    "description": "A small software studio building web platforms, Flutter apps, data pipelines and AI features for founders and small teams in Red Deer, Edmonton and remote.",
     "url": "https://plinth.agency",
     "ogImage": "/og-image.png"
+  },
+
+  "hero": {
+    "title": "Custom software and AI that your business can stand on.",
+    "lede": "Plinth is a small studio in Red Deer and Edmonton. We build web platforms, Flutter apps, data pipelines and AI features for founders and small teams, starting with the data and the backend: the part everything else rests on.",
+    "primaryCta": "Start a project",
+    "secondaryCta": "Email us",
+    "where": "Red Deer · Edmonton · remote",
+    "demoLabel": "Example system: order messages, filed and reported",
+    "demoNote": "Example data. This is the kind of system we build, drawn the way it runs.",
+    "demo": {
+      "prompt": "Read the message. Return the customer, what they want (new order, change or cancel), the items and the date. If anything is unclear, set sure to false.",
+      "samples": [
+        {
+          "from": "Dana · Riverbend Café",
+          "channel": "Email",
+          "raw": "Hi! Could we move Thursday's delivery to Friday? Same as last week, 3 cases of oat milk. Thanks so much, Dana. Sent from my iPhone",
+          "removed": "greeting, sign-off, signature",
+          "json": [
+            ["customer", "\"Riverbend Café\""],
+            ["request", "\"change\""],
+            ["items", "[\"oat milk ×3 cases\"]"],
+            ["date", "\"Fri\""],
+            ["sure", "true"]
+          ],
+          "row": { "customer": "Riverbend Café", "request": "change", "status": "filed" },
+          "sure": true
+        },
+        {
+          "from": "Sam · Hilltop Farm Stand",
+          "channel": "Web form",
+          "raw": "need 2 boxs of the big cups + lids for saturday market pls!!",
+          "removed": "typos fixed: boxs, saturday",
+          "json": [
+            ["customer", "\"Hilltop Farm Stand\""],
+            ["request", "\"new order\""],
+            ["items", "[\"cups ×2 (size?)\", \"lids ×2\"]"],
+            ["date", "\"Sat\""],
+            ["sure", "false"]
+          ],
+          "row": { "customer": "Hilltop Farm Stand", "request": "new order", "status": "a person checks" },
+          "sure": false,
+          "check": "Which size are “the big cups”? Held for a person to confirm."
+        },
+        {
+          "from": "Lee · Northside Gym",
+          "channel": "Voicemail, transcribed",
+          "raw": "hey it's Lee from Northside, can you cancel this week's order, we're closed for the long weekend, thanks",
+          "removed": "filler words",
+          "json": [
+            ["customer", "\"Northside Gym\""],
+            ["request", "\"cancel\""],
+            ["items", "\"this week's order\""],
+            ["date", "\"this week\""],
+            ["sure", "true"]
+          ],
+          "row": { "customer": "Northside Gym", "request": "cancel", "status": "filed" },
+          "sure": true
+        }
+      ]
+    }
+  },
+
+  "types": [
+    { "id": "text", "label": "Text", "body": "Words: emails, documents, notes, form answers" },
+    { "id": "records", "label": "Records", "body": "Rows of data: orders, customers, bookings" },
+    { "id": "screens", "label": "Screens", "body": "What people see and tap: apps, dashboards, storefronts" },
+    { "id": "actions", "label": "Actions", "body": "Things that happen: a message sent, a step done" }
+  ],
+
+  "servicesIntro": {
+    "title": "What we build",
+    "lede": "Four kinds of work. Each one takes something in and hands something on, and the wire colours show what kind. Most projects connect two or three of them."
   },
 
   "work": [
     {
       "id": "dsa-tracker",
       "label": "DSA Progress Tracker",
-      "project": "Multi-Source DSA Platform",
-      "description": "A centralized platform for tracking coding progress across LeetCode, GeeksforGeeks, and Code360 — with automated dataset generation, LLM-powered query refinement, and a deeply optimized database schema that keeps everything lightning fast.",
+      "project": "Multi-source DSA progress tracker",
+      "summary": "One place to track coding practice across LeetCode, GeeksforGeeks and Code360.",
+      "stack": ["Next.js", "PostgreSQL", "Search APIs", "LLM"],
+      "description": "A centralized platform for tracking coding progress across LeetCode, GeeksforGeeks, and Code360, with automated dataset generation, LLM-refined search queries and an optimized database schema.",
       "links": {
         "live": null,
         "demo": null
       },
       "prose": [
-        "We built a full stack DSA progress tracking platform using Next.js and PostgreSQL. The goal was to centralize problem tracking across LeetCode, GeeksforGeeks, and Code360.",
-        "The heavy lifting was in the automated dataset generation. We aggregated sheets using search APIs, refined the queries with an LLM, and extracted company tags directly from extension network responses.",
-        "The result is a responsive platform with infinite scroll, detailed modals, and a deeply optimized relational schema to ensure multi-source progress tracking remains fast."
+        "We built a full-stack progress tracker with Next.js and PostgreSQL to bring problem tracking from LeetCode, GeeksforGeeks and Code360 into one place.",
+        "Most of the work was in generating the dataset. We gathered problem sheets through search APIs, used an LLM to refine the search queries, and pulled company tags straight from a browser extension's network responses.",
+        "The result is a responsive app with infinite scroll and detailed modals, on a relational schema designed so tracking across three sources stays fast."
       ]
     },
     {
       "id": "ecommerce",
       "label": "E-Commerce",
-      "project": "Admin & Customer Workflows",
-      "description": "A complete e-commerce platform with a customer-facing storefront and a full admin dashboard — secured by JWT authentication, role-based access control, and a PostgreSQL schema built to handle real-world order complexity.",
+      "project": "E-commerce platform: storefront and admin",
+      "summary": "A customer storefront and a full admin dashboard on one secured backend.",
+      "stack": ["JWT auth", "RBAC", "PostgreSQL"],
+      "description": "A complete e-commerce platform with a customer-facing storefront and a full admin dashboard, secured by JWT authentication and role-based access control, on a PostgreSQL schema built for real order complexity.",
       "links": {
         "live": null,
         "demo": null
       },
       "prose": [
-        "We engineered a complete e-commerce platform balancing dedicated Admin Dashboards with smooth Customer-facing workflows.",
-        "Security and architecture were the primary focus. We secured access with JWT-based authentication and enforced strict RBAC to prevent sensitive route exposure.",
-        "Underneath, the PostgreSQL schema was designed from scratch to ensure referential integrity, supporting everything from cart logic and orders to multi-address user profiles."
+        "We built a complete e-commerce platform that balances a dedicated admin dashboard with the customer-facing shopping flow.",
+        "Security and architecture came first. Access runs through JWT authentication, and strict role-based access control keeps sensitive routes away from anyone who shouldn't see them.",
+        "Underneath, we designed the PostgreSQL schema from scratch for referential integrity, covering carts, orders and profiles with multiple addresses."
       ]
     }
   ],
 
+  "workIntro": {
+    "title": "Two systems we built",
+    "lede": "Each one drawn the way it runs, with the write-up beside it."
+  },
+
   "services": [
     {
-      "id": "flutter",
-      "label": "Flutter Apps",
-      "heading": "Apps that feel right.",
-      "body": "We design and build cross-platform mobile apps that feel native on every device — from smooth onboarding flows to complex data-driven screens. You get one codebase, iOS and Android, and quality that users actually notice."
-    },
-    {
-      "id": "full-stack",
-      "label": "Full-Stack Web",
-      "heading": "Systems with structure.",
-      "body": "We build web products end to end — fast, responsive frontends paired with secure, scalable backends and well-designed databases. Clean architecture means less tech debt and code your next developer won't resent."
+      "id": "ai",
+      "label": "AI Features & Agents",
+      "name": "AI features and agents",
+      "tech": "LLMs · retrieval · evals",
+      "body": "We add AI where it earns its place: assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take the repetitive steps out of a workflow. Built on your data, tested against real cases, and wired into the software you already run.",
+      "inputs": [{ "type": "text", "label": "Documents, emails, messy inputs" }],
+      "outputs": [
+        { "type": "text", "label": "Answers from your own docs" },
+        { "type": "records", "label": "Structured data" },
+        { "type": "actions", "label": "Repetitive steps, done" }
+      ]
     },
     {
       "id": "data",
       "label": "Data & Automation",
-      "heading": "Make your data work for you.",
-      "body": "We build pipelines that collect, clean, and structure your data automatically — so you stop doing it by hand. Whether it's integrating third-party sources, automating reports, or building internal tools around your data, we make it just work."
+      "name": "Data pipelines and automation",
+      "tech": "scheduled jobs · APIs · SQL",
+      "body": "Pipelines that collect, clean and structure your data on their own, so nobody copies it between systems by hand. Third-party integrations, reports that build themselves, and internal tools around your data.",
+      "inputs": [{ "type": "records", "label": "Spreadsheets, exports, other apps" }],
+      "outputs": [
+        { "type": "records", "label": "Clean tables in one place" },
+        { "type": "actions", "label": "Reports that send themselves" }
+      ]
     },
     {
-      "id": "ai",
-      "label": "AI Features & Agents",
-      "heading": "AI that does a real job.",
-      "body": "We add AI where it earns its place: assistants that answer from your own documents, tools that turn messy inputs into clean structured data, and agents that take the repetitive steps out of a workflow. Built on your data, tested against real cases, and wired into the software you already run."
+      "id": "full-stack",
+      "label": "Full-Stack Web",
+      "name": "Web platforms",
+      "tech": "Next.js · PostgreSQL · auth",
+      "body": "Customer-facing products and the admin tools behind them, built end to end: frontend, backend, database, sign-in and roles. Clean architecture means less tech debt and code your next developer won't resent.",
+      "inputs": [
+        { "type": "records", "label": "Your data" },
+        { "type": "actions", "label": "What customers and staff do" }
+      ],
+      "outputs": [
+        { "type": "screens", "label": "Sites, portals, dashboards" },
+        { "type": "records", "label": "An API for your apps" }
+      ]
+    },
+    {
+      "id": "flutter",
+      "label": "Flutter Apps",
+      "name": "Mobile apps",
+      "tech": "Flutter · iOS and Android",
+      "body": "Cross-platform apps that feel native on every phone, from onboarding to complex data-driven screens. One codebase for iOS and Android.",
+      "inputs": [{ "type": "records", "label": "Data from your API" }],
+      "outputs": [{ "type": "screens", "label": "An app on iOS and Android" }]
     }
   ],
 
   "testimonials": {
     "show": true,
+    "title": "What clients said",
+    "lede": "Notes from three people we built for, in their own words.",
     "items": [
       {
         "id": "t1",
         "quote": "Plinth delivered a rock-solid backend in half the time we expected. The PostgreSQL schema they designed has scaled with zero issues as our user base tripled.",
         "name": "Marcus Holt",
         "role": "CTO, Fynlo",
-        "initials": "MH"
+        "initials": "MH",
+        "about": "Backend and PostgreSQL",
+        "type": "records"
       },
       {
         "id": "t2",
         "quote": "We handed them a vague idea and they came back with a working Flutter app in 6 weeks. The attention to API design and security was exactly what we needed.",
         "name": "Priya Nair",
         "role": "Founder, Stackform",
-        "initials": "PN"
+        "initials": "PN",
+        "about": "Flutter app",
+        "type": "screens"
       },
       {
         "id": "t3",
         "quote": "The data pipeline they built saves us 20+ hours of manual work every week. They understood our domain quickly and built something genuinely production-ready.",
         "name": "Jordan Ellis",
         "role": "Head of Ops, Circula",
-        "initials": "JE"
+        "initials": "JE",
+        "about": "Data pipeline",
+        "type": "actions"
       }
     ]
+  },
+
+  "about": {
+    "title": "Who builds it",
+    "paragraphs": [
+      "Plinth is a small software studio led by its founder, an engineer. You talk directly to the person designing your system, and the same person stays with it through the build.",
+      "A plinth is the base a statue stands on. Nobody comes to look at it, but everything above depends on it. That's the part of software we care most about: the data model, the backend and the security."
+    ],
+    "definition": {
+      "word": "plinth",
+      "pron": "/plɪnθ/",
+      "kind": "noun",
+      "body": "The heavy base that a column, statue or sculpture stands on."
+    },
+    "whereTitle": "Where we work",
+    "timezone": "Mountain Time",
+    "remote": "Remote clients anywhere"
   },
 
   "team": [],
 
   "contact": {
+    "title": "Start a project",
+    "lede": "Tell us what you want built, or what your team still does by hand. A few lines is enough to start.",
     "formUrl": "https://forms.gle/YrLw9kDyqBtEry948",
-    "note": "We'll get back to you within 24 hours."
+    "formCta": "Fill in the project form",
+    "note": "We'll get back to you within 24 hours.",
+    "steps": [
+      { "id": "s1", "title": "You send the form", "body": "Or an email. A few lines about the problem is enough.", "type": "text" },
+      { "id": "s2", "title": "We reply within 24 hours", "body": "With questions, or a time to talk.", "type": "actions" },
+      { "id": "s3", "title": "A call about the work", "body": "Who does it today, what slows them down, what it has to connect to.", "type": "text" },
+      { "id": "s4", "title": "A written plan", "body": "What we'd build first, what it plugs into, and what can wait.", "type": "text" },
+      { "id": "s5", "title": "We build it", "body": "Data and backend first, then the screens people use.", "type": "screens" }
+    ]
   },
 
   "serviceAreas": [
-    { "city": "Red Deer",  "country": "Canada" },
-    { "city": "Edmonton", "country": "Canada" }
+    { "city": "Red Deer", "country": "Canada", "region": "Alberta" },
+    { "city": "Edmonton", "country": "Canada", "region": "Alberta" }
   ],
 
   "social": [
@@ -111,8 +254,8 @@
 
   "footer": {
     "logo": "Plinth",
-    "tagline": "We build scalable software and platforms you can depend on.",
+    "tagline": "Software your business can stand on.",
     "email": "devcodes2206@gmail.com",
-    "copyright": "© 2026 · Plinth Agency"
+    "copyright": "© 2026 Plinth"
   }
 }

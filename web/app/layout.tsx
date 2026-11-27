@@ -1,36 +1,45 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Radio_Canada, Spline_Sans_Mono } from "next/font/google";
+import { meta } from "../lib/data";
 import "./globals.css";
 
-// Display + body font: Outfit (bold, characterful, modern)
-const outfit = Outfit({
+// UI + display: Radio Canada (variable width 75–100, drawn for CBC/Radio-Canada)
+const sans = Radio_Canada({
   subsets: ["latin"],
-  variable: "--font-cabinet",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  axes: ["wdth"],
+  variable: "--font-sans-src",
+  display: "swap",
+});
+
+// Data, code, socket labels
+const mono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-src",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Plinth — Software Built to Scale",
-  description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
+  metadataBase: new URL(meta.url),
+  title: meta.title,
+  description: meta.description,
   openGraph: {
-    title: "Plinth — Software Built to Scale",
-    description: "We build things carefully. Full-stack systems, automated pipelines, and apps engineered by a team that cares about structure.",
-    url: "https://plinth.agency",
-    siteName: "Plinth",
-    locale: "en_US",
+    title: meta.title,
+    description: meta.description,
+    url: meta.url,
+    siteName: meta.siteName,
+    locale: "en_CA",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#A7ACA8",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable}`}>
-      <body className={outfit.className}>{children}</body>
+    <html lang="en-CA" className={`${sans.variable} ${mono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
