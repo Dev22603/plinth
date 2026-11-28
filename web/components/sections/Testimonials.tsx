@@ -10,12 +10,12 @@ export default function Testimonials() {
         <SignHeading id="t-title">{testimonials.title}</SignHeading>
         <ul className="quotes">
           {testimonials.items.map((t) => (
-            <li key={t.id} className="quote" data-line={t.line}>
-              <div className="quote__line">
-                <Bullet line={t.line} size="lg" decorative />
-                <span>{lineName[t.line]}</span>
-              </div>
+            <li key={t.id} className="quote">
               <figure>
+                <p className="quote__line">
+                  <Bullet line={t.line} size="sm" decorative />
+                  {lineName[t.line]}
+                </p>
                 <blockquote>
                   <p>{t.quote}</p>
                 </blockquote>

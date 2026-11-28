@@ -1,7 +1,7 @@
 import { caseStudies, services, workSection } from "../../lib/data";
 import { LINE_ORDER, PROJECT_STATION, type LineId } from "../../lib/network";
 import NetworkMap from "../NetworkMap";
-import { Bullet, SignHeading } from "../Signage";
+import { Arrow, Bullet, SignHeading } from "../Signage";
 
 const lineName = Object.fromEntries(services.map((s) => [s.letter, s.label]));
 
@@ -35,19 +35,14 @@ export default function Stations() {
               <div className="station__body">
                 <div className="station__story">
                   <p className="station__lead">{c.description}</p>
-                  {c.prose.map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                </div>
-                <div className="station__route">
-                  <div className="station__map">
-                    <NetworkMap
-                      variant="mini"
-                      highlight={lines}
-                      project={PROJECT_STATION[c.id]}
-                      labelledBy={`st-${c.id}`}
-                    />
-                  </div>
+                  <p className="station__relevant">
+                    <span className="station__relevant-tile" aria-hidden="true">
+                      <Arrow dir="right" />
+                    </span>
+                    <span>
+                      <strong>{workSection.relevantLabel}</strong> {c.relevantIf}
+                    </span>
+                  </p>
                   <ul className="station__bylines">
                     {lines.map((l) => (
                       <li key={l}>
@@ -59,6 +54,14 @@ export default function Stations() {
                       </li>
                     ))}
                   </ul>
+                </div>
+                <div className="station__map">
+                  <NetworkMap
+                    variant="mini"
+                    highlight={lines}
+                    project={PROJECT_STATION[c.id]}
+                    labelledBy={`st-${c.id}`}
+                  />
                 </div>
               </div>
             </article>

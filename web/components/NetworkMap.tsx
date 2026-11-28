@@ -1,9 +1,13 @@
+import type { ReactNode } from "react";
 import {
   BUNDLE_Y,
   LINE_COLOR,
   LINE_ORDER,
   MAP_H,
   MAP_W,
+  MAP_Y0,
+  MINI_W,
+  MINI_X0,
   STATIONS,
   TRACK_Y,
   linePath,
@@ -21,50 +25,99 @@ const TRUNK_BOTTOM = BUNDLE_Y.D + 14;
 const tagWidth = (text: string) => Math.round(text.length * 7.6 + 20);
 const delay = (x: number) => (0.35 + (1.5 * (x - 40)) / 1200).toFixed(2);
 
-function Label({ s, k = 1 }: { s: Station; k?: number }) {
-  const name = names[s.id];
-  const ys = s.lines.map((l) => TRACK_Y[l]);
-  const top = Math.min(...ys);
-  const bottom = Math.max(...ys);
-  if (s.kind === "trunk") {
-    const anchor = s.id === "discovery" ? "start" : s.id === "support" ? "end" : "middle";
-    const x = s.id === "discovery" ? s.x - 13 : s.id === "support" ? s.x + 13 : s.x;
-    return (
-      <text className="net-label net-label--trunk" x={x} y={TRUNK_TOP - 14} textAnchor={anchor}>
-        {name}
-      </text>
-    );
-  }
-  if (s.label === "above")
-    return (
-      <text className="net-label" x={s.x} y={top - 17} textAnchor="middle">
-        {name}
-      </text>
-    );
-  if (s.label === "below")
-    return (
-      <text className="net-label" x={s.x} y={bottom + 29} textAnchor="middle">
-        {name}
-      </text>
-    );
-  if (s.label === "right")
-    return (
-      <text className="net-label" x={s.x + 20} y={(top + bottom) / 2 + 5}>
-        {name}
-      </text>
-    );
-  const w = tagWidth(name) * k;
-  const h = 26 * k;
-  const tx = s.label === "tag-above" ? s.x - w / 2 : s.x + 16 + 4 * k;
-  const ty = s.label === "tag-above" ? top - 21 - h : (ys[0] + (ys[1] ?? ys[0])) / 2 - h / 2;
+/**
+ * Every label is drawn around an anchor point next to its station and scaled
+ * by --k (map units per CSS pixel, set by MapScale). The geometry scales with
+ * the viewport; the lettering stays at its sign size, never below 14px.
+ */
+function Anchored({ x, y, children }: { x: number; y: number; children: ReactNode }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g className="lbl">{children}</g>
+    </g>
+  );
+}
+
+function Tag({ name, side }: { name: string; side: "above" | "left" }) {
+  const w = tagWidth(name);
+  const h = 26;
+  const rx = side === "above" ? -w / 2 : -w;
+  const ry = side === "above" ? -h : -h / 2;
   return (
     <g className="net-tag">
-      <rect x={tx} y={ty} width={w} height={h} rx={3 * k} />
-      <text x={tx + w / 2} y={ty + h * 0.67} textAnchor="middle">
+      <rect x={rx} y={ry} width={w} height={h} rx={3} />
+      <text x={rx + w / 2} y={ry + h / 2 + 4.8} textAnchor="middle">
         {name}
       </text>
     </g>
   );
+}
+
+function Label({ s }: { s: Station }) {
+  const name = names[s.id];
+  const ys = s.lines.map((l) => TRACK_Y[l]);
+  const top = Math.min(...ys);
+  const bottom = Math.max(...ys);
+  const mid = (top + bottom) / 2;
+
+  if (s.kind === "trunk") {
+    const anchor = s.id === "discovery" ? "start" : s.id === "support" ? "end" : "middle";
+    const x = s.id === "discovery" ? s.x - 13 : s.id === "support" ? s.x + 13 : s.x;
+    return (
+      <Anchored x={x} y={TRUNK_TOP - 8}>
+        <text className="net-label net-label--trunk" y={-6} textAnchor={anchor}>
+          {name}
+        </text>
+      </Anchored>
+    );
+  }
+  switch (s.label) {
+    case "above":
+      return (
+        <Anchored x={s.x} y={top - 10}>
+          <text className="net-label" y={-6} textAnchor="middle">
+            {name}
+          </text>
+        </Anchored>
+      );
+    case "below":
+      return (
+        <Anchored x={s.x} y={bottom + 10}>
+          <text className="net-label" y={17} textAnchor="middle">
+            {name}
+          </text>
+        </Anchored>
+      );
+    case "right":
+      return (
+        <Anchored x={s.x + 18} y={mid}>
+          <text className="net-label" x={2} y={5}>
+            {name}
+          </text>
+        </Anchored>
+      );
+    case "left":
+      return (
+        <Anchored x={s.x - 18} y={mid}>
+          <text className="net-label" x={-2} y={5} textAnchor="end">
+            {name}
+          </text>
+        </Anchored>
+      );
+    case "tag-above":
+      return (
+        <Anchored x={s.x} y={top - 18}>
+          <Tag name={name} side="above" />
+        </Anchored>
+      );
+    case "tag-left":
+      // between the first two lines it serves, clear of the tracks themselves
+      return (
+        <Anchored x={s.x - 18} y={(ys[0] + (ys[1] ?? ys[0])) / 2}>
+          <Tag name={name} side="left" />
+        </Anchored>
+      );
+  }
 }
 
 function Marker({ s }: { s: Station }) {
@@ -117,11 +170,12 @@ export default function NetworkMap({
     STATIONS.filter((s) => s.kind === "change" || s.kind === "project")
       .map((s) => `${names[s.id]}: ${notes[s.id]}`)
       .join(" ");
+  const viewBox = full ? `0 ${MAP_Y0} ${MAP_W} ${MAP_H}` : `${MINI_X0} ${MAP_Y0} ${MINI_W} ${MAP_H}`;
 
   return (
     <svg
       className={`net net--${variant}`}
-      viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+      viewBox={viewBox}
       role="img"
       aria-labelledby={labelledBy}
       aria-label={labelledBy ? undefined : "Plinth network map"}
@@ -151,17 +205,19 @@ export default function NetworkMap({
           >
             {full && notes[s.id] && <title>{`${names[s.id]}. ${notes[s.id]}`}</title>}
             <Marker s={s} />
-            {showLabel && <Label s={s} k={full ? 1 : 1.9} />}
+            {showLabel && <Label s={s} />}
           </g>
         );
       })}
       {full && (
         <g className="net-here st" style={{ "--d": "0.2s" } as React.CSSProperties}>
-          <path d={`M${40 - 6} ${TRUNK_BOTTOM + 9} l6 -7 l6 7 z`} />
-          <rect x={27} y={TRUNK_BOTTOM + 9} width={tagWidth(hero.youAreHere) - 4} height={26} rx={3} />
-          <text x={27 + (tagWidth(hero.youAreHere) - 4) / 2} y={TRUNK_BOTTOM + 26.5} textAnchor="middle">
-            {hero.youAreHere}
-          </text>
+          <Anchored x={40} y={TRUNK_BOTTOM + 2}>
+            <path d="M-6 7 l6 -7 l6 7 z" />
+            <rect x={-13} y={7} width={tagWidth(hero.youAreHere) - 4} height={26} rx={3} />
+            <text x={-13 + (tagWidth(hero.youAreHere) - 4) / 2} y={24.5} textAnchor="middle">
+              {hero.youAreHere}
+            </text>
+          </Anchored>
         </g>
       )}
     </svg>

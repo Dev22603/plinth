@@ -25,7 +25,13 @@ export const SERVICE_BY_LINE: Record<LineId, string> = {
 };
 
 export const MAP_W = 1280;
-export const MAP_H = 470;
+/** The drawing is cropped to what is actually drawn (labels included), so no
+ *  empty band sits above or below the network. */
+export const MAP_Y0 = 54;
+export const MAP_H = 404;
+/** Case-study maps crop to the build section, where the lines run apart. */
+export const MINI_X0 = 236;
+export const MINI_W = 848;
 const X0 = 40;
 const X1 = 1240;
 
@@ -74,7 +80,7 @@ export function linePath(l: LineId): string {
 }
 
 export type StationKind = "trunk" | "stop" | "change" | "project";
-export type LabelPos = "above" | "below" | "right" | "tag-above" | "tag-right";
+export type LabelPos = "above" | "below" | "right" | "left" | "tag-above" | "tag-left";
 
 export interface Station {
   id: string;
@@ -98,11 +104,11 @@ export const STATIONS: Station[] = [
   { id: "ios", x: 610, lines: ["M"], kind: "stop", label: "above" },
   { id: "agents", x: 620, lines: ["A"], kind: "stop", label: "above" },
   { id: "shop", x: 650, lines: ["W"], kind: "project", label: "tag-above" },
-  { id: "structured", x: 720, lines: ["A", "D"], kind: "change", label: "right" },
+  { id: "structured", x: 720, lines: ["A", "D"], kind: "change", label: "left" },
   { id: "api", x: 760, lines: ["M", "W"], kind: "change", label: "right" },
   { id: "reports", x: 800, lines: ["D"], kind: "stop", label: "below" },
-  { id: "dsa", x: 880, lines: ["W", "A", "D"], kind: "project", label: "tag-right" },
-  { id: "launch", x: 1140, lines: ALL, kind: "trunk", label: "above" },
+  { id: "dsa", x: 880, lines: ["W", "A", "D"], kind: "project", label: "tag-left" },
+  { id: "launch", x: 1130, lines: ALL, kind: "trunk", label: "above" },
   { id: "support", x: 1240, lines: ALL, kind: "trunk", label: "above" },
 ];
 
@@ -128,6 +134,9 @@ export const ROW_ORDER = [
   "launch",
   "support",
 ];
+
+/** Rows shown in the services diagram: the build section, Design to Launch. */
+export const BUILD_ROWS = ROW_ORDER.filter((id) => id !== "discovery" && id !== "support");
 
 /** The stops a single line makes, in map order (trunk ends trimmed to Design and Launch). */
 export function stopsForLine(l: LineId) {

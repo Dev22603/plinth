@@ -7,6 +7,7 @@ import Testimonials from "../components/sections/Testimonials";
 import About from "../components/sections/About";
 import Contact from "../components/sections/Contact";
 import Footer from "../components/Footer";
+import MapScale from "../components/MapScale";
 import { testimonials } from "../lib/data";
 
 export default function Home() {
@@ -18,14 +19,15 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <Lines />
         <Route />
+        <Lines />
         <Stations />
         {testimonials.show && <Testimonials />}
         <About />
         <Contact />
       </main>
       <Footer />
+      <MapScale />
     </>
   );
 }
