@@ -1,11 +1,11 @@
-import { faq } from "../../lib/data";
+import { faq, faqHeading } from "../../lib/data";
 
 export default function Faq() {
   return (
     <section id="faq" className="section section--tight" aria-labelledby="faq-title">
       <div className="wrap faq-grid">
         <h2 id="faq-title" className="h2">
-          Questions people ask first
+          {faqHeading}
         </h2>
         <div className="faq">
           {faq.map((f) => (

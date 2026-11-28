@@ -20,7 +20,7 @@ export default function Hero() {
           </div>
           <p className="hero-note">{contactData.note}</p>
         </div>
-        <Instrument hint={hero.hint} />
+        <Instrument hint={hero.hint} aiLink={hero.aiLink} />
         <p className="hero-plate label">{hero.plate}</p>
       </div>
     </section>

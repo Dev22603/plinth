@@ -1,4 +1,4 @@
-import { caseStudies, workIntro } from "../../lib/data";
+import { caseStudies, services, workHeading, workIntro } from "../../lib/data";
 import Screws from "../Screws";
 
 type Step = { label: string; note: string; hot?: boolean };
@@ -41,6 +41,33 @@ function SchematicView({ s, title }: { s: Schematic; title: string }) {
   );
 }
 
+/** The chassis lights the module LEDs a build used. Unlit means that module was not part of it. */
+function ModuleStrip({ used, note }: { used: string[]; note: string }) {
+  return (
+    <div className="case-modules">
+      <p className="sr-only">Modules used: {used.map((id) => services.find((s) => s.id === id)?.label).join(", ")}.</p>
+      <p className="label" aria-hidden="true">
+        Modules used
+      </p>
+      <ul className="legend legend--case" role="list" aria-hidden="true">
+        {services.map((s) => {
+          const on = used.includes(s.id);
+          return (
+            <li key={s.id} className="legend-cell" data-on={on}>
+              <span className="legend-code">
+                <span className="led" data-on={on} />
+                {s.knob}
+              </span>
+              <span className="legend-name">{s.legend}</span>
+            </li>
+          );
+        })}
+      </ul>
+      {note && <p className="case-modules-note">{note}</p>}
+    </div>
+  );
+}
+
 export default function Work() {
   return (
     <section id="work" className="section section--chassis" aria-labelledby="work-title">
@@ -48,7 +75,7 @@ export default function Work() {
       <div className="wrap">
         <header className="section-head">
           <h2 id="work-title" className="h2">
-            Two builds with the covers off
+            {workHeading}
           </h2>
           <p className="section-lede">{workIntro}</p>
         </header>
@@ -60,6 +87,9 @@ export default function Work() {
                 {c.label}
                 <span className="case-sub">{c.project}</span>
               </h3>
+              <p className="case-fit">
+                <span className="label label--ink">Relevant if</span> {c.relevant}
+              </p>
               <p className="case-lede">{c.description}</p>
               {c.prose.map((p) => (
                 <p key={p.slice(0, 24)} className="case-p">
@@ -87,7 +117,10 @@ export default function Work() {
                 </p>
               )}
             </div>
-            <SchematicView s={c.schematic} title={c.label} />
+            <div className="case-side">
+              <ModuleStrip used={c.modules} note={c.modulesNote} />
+              <SchematicView s={c.schematic} title={c.label} />
+            </div>
           </article>
         ))}
       </div>

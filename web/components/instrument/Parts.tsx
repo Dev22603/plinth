@@ -11,7 +11,8 @@ export function ModuleLed({ id }: { id: string }) {
   return <span className="led" data-on={on} aria-hidden="true" />;
 }
 
-type Level = { id: string; label: string; text: string };
+type Job = { in: string; out: string; check: string };
+type Level = { id: string; label: string; text: string; job: Job };
 
 /** Three-detent fader for the AI module: how much the AI does before a person checks it. */
 export function AutonomyFader({ label, caption, levels }: { label: string; caption: string; levels: Level[] }) {
@@ -62,17 +63,28 @@ export function AutonomyFader({ label, caption, levels }: { label: string; capti
           </span>
         ))}
       </div>
+      {/* All three readouts share one cell, so the panel keeps the height of the longest and never jumps. */}
       <div className="lcd-window lcd-window--small">
-        <div className="lcd-glass">
-          <div className="lcd-content" key={level.id}>
-            <p className="lcd-row lcd-status" style={{ "--i": 0 } as CSSProperties}>
-              <span>Mode</span>
-              <span>{level.label}</span>
-            </p>
-            <p className="lcd-prose" style={{ "--i": 1 } as CSSProperties}>
-              {level.text}
-            </p>
-          </div>
+        <div className="lcd-glass lcd-stack">
+          {levels.map((l, i) => (
+            <div key={l.id} className={`lcd-content${i === v ? " is-on" : ""}`} aria-hidden={i !== v}>
+              <p className="lcd-row lcd-status" style={{ "--i": 0 } as CSSProperties}>
+                <span>Mode</span>
+                <span>{l.label}</span>
+              </p>
+              <p className="lcd-lead" style={{ "--i": 1 } as CSSProperties}>
+                {l.text}
+              </p>
+              <dl className="lcd-job">
+                {(["in", "out", "check"] as const).map((k, j) => (
+                  <div key={k} style={{ "--i": j + 2 } as CSSProperties}>
+                    <dt>{k}</dt>
+                    <dd>{l.job[k]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </div>
       </div>
       <p className="fader-caption">{caption}</p>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import { motion, useReducedMotion, useSpring } from "motion/react";
-import { dialServices } from "../../lib/data";
+import { dialServices, services } from "../../lib/data";
 import { instrument, useInstrument, type DialId } from "./store";
 import Screws from "../Screws";
 
@@ -126,15 +126,25 @@ function Dial() {
           className="knob"
           aria-hidden="true"
           onPointerDown={(e) => {
-            cancelBoot();
-            e.currentTarget.setPointerCapture(e.pointerId);
+            // No capture yet: the knob sits in the thumb's scroll path on phones (touch-action: pan-y),
+            // so a vertical swipe stays a page scroll. The knob only takes the pointer once a turn starts.
             drag.current = { x: e.clientX, y: e.clientY, moved: false };
           }}
           onPointerMove={(e) => {
             const d = drag.current;
             if (!d) return;
-            if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return;
-            d.moved = true;
+            if (!d.moved) {
+              const dx = e.clientX - d.x;
+              const dy = e.clientY - d.y;
+              if (Math.hypot(dx, dy) < 8) return;
+              if (e.pointerType !== "mouse" && Math.abs(dy) > Math.abs(dx) * 1.2) {
+                drag.current = null; // a scroll, not a turn
+                return;
+              }
+              d.moved = true;
+              cancelBoot();
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }
             const a = angleAt(e);
             rot.jump(a);
             const n = nearest(a);
@@ -145,6 +155,7 @@ function Dial() {
             drag.current = null;
             if (!d) return;
             if (!d.moved) {
+              cancelBoot();
               const i = ORDER.indexOf(instrument.get().service);
               instrument.set({ service: ORDER[(i + 1) % ORDER.length] });
             } else {
@@ -152,8 +163,9 @@ function Dial() {
             }
           }}
           onPointerCancel={() => {
+            const moved = drag.current?.moved;
             drag.current = null;
-            rot.set(ANGLE[instrument.get().service]);
+            if (moved) rot.set(ANGLE[instrument.get().service]);
           }}
         >
           <motion.div className="knob-rot" style={{ rotate: rot }}>
@@ -227,7 +239,25 @@ function AiSwitch() {
   );
 }
 
-export default function Instrument({ hint }: { hint: string }) {
+/** Printed legend under the controls: all four modules, readable without touching anything. */
+function Legend() {
+  const { service, ai } = useInstrument();
+  return (
+    <ul className="legend" role="list" aria-label="Services">
+      {services.map((s) => (
+        <li key={s.id} className="legend-cell">
+          <span className="legend-code">
+            <span className="led" data-on={s.id === "ai" ? ai : service === s.id} aria-hidden="true" />
+            {s.knob}
+          </span>
+          <span className="legend-name">{s.legend}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function Instrument({ hint, aiLink }: { hint: string; aiLink: string }) {
   useBoot();
   return (
     <div className="instrument">
@@ -235,9 +265,18 @@ export default function Instrument({ hint }: { hint: string }) {
       <Lcd />
       <div className="instrument-controls">
         <Dial />
-        <AiSwitch />
+        <div className="instrument-side">
+          <AiSwitch />
+          <p className="instrument-hint">{hint}</p>
+          <a className="instrument-link" href="#ai">
+            <span>{aiLink}</span>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        </div>
       </div>
-      <p className="instrument-hint">{hint}</p>
+      <Legend />
     </div>
   );
 }

@@ -23,7 +23,7 @@ export default function Home() {
           <Services />
           <Work />
           <Process />
-          {testimonials.show && <Testimonials items={testimonials.items} />}
+          {testimonials.show && <Testimonials heading={testimonials.heading} items={testimonials.items} />}
           <About />
           <Faq />
           <Contact />

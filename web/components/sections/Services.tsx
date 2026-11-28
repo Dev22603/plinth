@@ -1,4 +1,4 @@
-import { autonomy, services, servicesIntro } from "../../lib/data";
+import { autonomy, services, servicesHeading, servicesIntro } from "../../lib/data";
 import { AutonomyFader, ModuleLed } from "../instrument/Parts";
 import Screws from "../Screws";
 
@@ -10,7 +10,7 @@ export default function Services() {
       <div className="wrap">
         <header className="section-head">
           <h2 id="services-title" className="h2">
-            What we build
+            {servicesHeading}
           </h2>
           <p className="section-lede">{servicesIntro}</p>
         </header>
@@ -41,7 +41,7 @@ export default function Services() {
           ))}
         </ul>
 
-        <article className="ai-module" aria-labelledby="ai-title">
+        <article id="ai" className="ai-module" aria-labelledby="ai-title">
           <Screws />
           <div className="ai-copy">
             <div className="module-plate module-plate--row">
