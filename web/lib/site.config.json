@@ -14,7 +14,7 @@
     "note": "We reply within 24 hours. Remote clients welcome.",
     "mapTitle": "How to read the map",
     "guide": [
-      { "glyph": "trunk", "text": "Every project starts at Discovery and meets at Launch." },
+      { "glyph": "trunk", "text": "Projects start at Discovery and meet again at Launch." },
       { "glyph": "line", "text": "Each colour is one kind of work we build." },
       { "glyph": "change", "text": "Where lines meet, they share a part of the system." },
       { "glyph": "project", "text": "Black stations are projects we've built." }
@@ -179,8 +179,8 @@
   },
 
   "process": {
-    "title": "Five stops on every project",
-    "intro": "Every project runs this route, always in this order. The build is where a project takes the lines it needs.",
+    "title": "Five stops on a typical project",
+    "intro": "Most projects run this route, in this order. The build is where a project takes the lines it needs.",
     "nextStop": "Next stop",
     "leaveWith": "You leave with",
     "steps": [
@@ -205,13 +205,13 @@
       {
         "id": "launch",
         "name": "Launch",
-        "body": "We put it live, bring existing data across where there is some, and keep a close eye on the first weeks.",
+        "body": "We put it live and bring existing data across where there is some.",
         "leaveWith": "Software your team is using"
       },
       {
         "id": "support",
         "name": "Support",
-        "body": "Fixes, updates and new features after launch, from the people who built it.",
+        "body": "If you want us to, we stay on for fixes, updates and new features after launch.",
         "leaveWith": "A team that already knows your code"
       }
     ]
@@ -258,7 +258,7 @@
   "about": {
     "title": "Where we work",
     "paragraphs": [
-      "Plinth is a small software studio led by an engineer. You talk directly with the people who design your data model and write your code, from the first call through support."
+      "Plinth is a small software studio led by an engineer. You talk directly with the people who design your data model and write your code, from the first call to launch."
     ],
     "areaNote": "Clients in Red Deer and Edmonton, and anywhere else by video call. Mountain Time.",
     "remote": "Remote clients",
