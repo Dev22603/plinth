@@ -1,4 +1,3 @@
-import SheetStrip from "./SheetStrip";
 import { process } from "../lib/data";
 
 // A revision table: the drafting record of what changed, in order. Here, the stages of a project.
@@ -7,7 +6,9 @@ export default function Process() {
     <section className="section" id="process" aria-labelledby="process-title">
       <div className="wrap">
         <div className="sec-head">
-          <h2 id="process-title">{process.heading}</h2>
+          <h2 id="process-title">
+            <span className="h-ref">{process.ref}:</span> {process.heading}
+          </h2>
           <p>{process.lede}</p>
         </div>
         <table className="revs">
@@ -36,7 +37,6 @@ export default function Process() {
             ))}
           </tbody>
         </table>
-        <SheetStrip id="process" extra="Revisions A–E" />
       </div>
     </section>
   );

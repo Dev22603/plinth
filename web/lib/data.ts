@@ -2,7 +2,7 @@ import config from "./site.config.json";
 
 // ─── Data-driven exports (source: site.config.json) ───────────────────────
 export const meta = config.meta;                 // title, description, url
-export const hero = config.hero;                 // hero copy + general notes
+export const hero = config.hero;                 // hero copy + general notes (shown in the title block)
 export const drawing = config.drawing;           // hero drawing title block + layer labels
 export const servicesIntro = config.servicesIntro;
 export const services = config.services;         // the four services (details 1–4)
@@ -23,11 +23,11 @@ export type CaseStudy = (typeof config.work)[number];
 // Every section of the page is one sheet of the drawing set; the order here is the page order.
 export const sheets = [
   { id: "top", title: "General arrangement", label: "Top" },
-  { id: "services", title: "What we build", label: "Services" },
-  { id: "work-dsa-tracker", title: "As built: DSA platform", label: "Work" },
-  { id: "work-ecommerce", title: "As built: e-commerce", label: "" },
-  ...(config.testimonials.show ? [{ id: "clients", title: "Client comments", label: "Clients" }] : []),
-  { id: "process", title: "How a project runs", label: "Process" },
+  { id: "services", title: "Details 1–4", label: "Services" },
+  { id: "work-ecommerce", title: "As built: e-commerce", label: "Work" },
+  { id: "work-dsa-tracker", title: "As built: DSA platform", label: "" },
+  ...(config.testimonials.show ? [{ id: "clients", title: "Comments received", label: "Clients" }] : []),
+  { id: "process", title: "Revisions A–E", label: "Process" },
   { id: "studio", title: "Site plan", label: "Studio" },
   { id: "contact", title: "Issue for construction", label: "Contact" },
 ] as const;

@@ -1,11 +1,13 @@
 // As-built drawings for the two case studies. Every box is a part named in the case study prose.
-// Classes: s-d = stroke drawn on reveal, s-f = faded in on reveal. data-p = hoverable part id.
+// Each has a landscape sheet and a portrait re-composition for phones (no sideways panning).
+// Classes: s-d = stroke drawn on reveal, s-f = faded in on reveal. data-p = part id (hover, tap, key).
 
-type HoverProps = (id: string) => {
+export type HoverProps = (id: string) => {
   "data-p": string;
   className?: string;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  onClick: () => void;
 };
 
 const tick = (x: number, y: number) => `M${x - 5} ${y + 5} L${x + 5} ${y - 5}`;
@@ -17,16 +19,27 @@ const crowTop = (x: number, y: number) => `M${x - 7} ${y} L${x} ${y - 11} L${x +
 const crowSide = (x: number, y: number, dir: 1 | -1) =>
   `M${x} ${y - 7} L${x - 11 * dir} ${y} L${x} ${y + 7} M${x} ${y} H${x - 11 * dir}`;
 
-function Box({ x, y, w, h, title, sub }: { x: number; y: number; w: number; h: number; title: string; sub?: string }) {
+// crow's foot leaving an entity's bottom edge at x, y
+const crowBottom = (x: number, y: number) => `M${x - 7} ${y} L${x} ${y + 11} L${x + 7} ${y} M${x} ${y} V${y + 11}`;
+
+type BoxProps = { x: number; y: number; w: number; h: number; title: string; sub?: string; size?: number };
+
+function Box({ x, y, w, h, title, sub, size = 12 }: BoxProps) {
   return (
     <>
       <rect className="fill-film s-f" x={x} y={y} width={w} height={h} />
       <rect className="ln ln-med s-d" x={x} y={y} width={w} height={h} />
-      <text className="t-ink s-f" x={x + w / 2} y={y + (sub ? h / 2 - 2 : h / 2 + 4)} fontSize="11" textAnchor="middle">
+      <text
+        className="t-ink s-f"
+        x={x + w / 2}
+        y={y + (sub ? h / 2 - 2 : h / 2 + size / 3)}
+        fontSize={size}
+        textAnchor="middle"
+      >
         {title}
       </text>
       {sub ? (
-        <text className="s-f" x={x + w / 2} y={y + h / 2 + 13} fontSize="9" textAnchor="middle">
+        <text className="s-f" x={x + w / 2} y={y + h / 2 + 13} fontSize={size - 2} textAnchor="middle">
           {sub}
         </text>
       ) : null}
@@ -166,6 +179,123 @@ export function EcomDrawing({ hover }: { hover: HoverProps }) {
       </g>
       <path className="arrowhead s-f" d={headL(388, 223)} />
       <path className="arrowhead s-f" d={headR(292, 223)} />
+    </>
+  );
+}
+
+// ─── Portrait re-compositions for phones: read top to bottom, sources first, the schema below ───
+
+export function DsaPortrait({ hover }: { hover: HoverProps }) {
+  return (
+    <>
+      <g {...hover("sources")}>
+        <Box x={6} y={8} w={90} h={32} title="LEETCODE" />
+        <Box x={105} y={8} w={90} h={32} title="GFG" />
+        <Box x={204} y={8} w={90} h={32} title="CODE360" />
+        <path className="ln ln-thin s-d" d="M51 40 V54 M150 40 V54 M249 40 V54 M51 54 H249 M220 54 V88" />
+        <path className="arrowhead s-f" d={headD(220, 96)} />
+      </g>
+
+      <rect className="ln ln-thin ln-hidden s-f" x="6" y="66" width="288" height="152" />
+      <text className="s-f" x="14" y="82" fontSize="9">AUTOMATED DATASET GENERATION</text>
+
+      <g {...hover("llm")}>
+        <Box x={16} y={96} w={124} h={44} title="LLM" sub="REFINES QUERIES" />
+        <path className="ln ln-thin s-d" d="M140 118 H152" />
+        <path className="arrowhead s-f" d={headR(160, 118)} />
+      </g>
+      <g {...hover("search")}>
+        <Box x={160} y={96} w={124} h={44} title="SEARCH APIS" sub="AGGREGATE SHEETS" />
+        <path className="ln ln-thin s-d" d="M220 140 V239" />
+        <path className="arrowhead s-f" d={headD(220, 247)} />
+      </g>
+      <g {...hover("ext")}>
+        <Box x={16} y={160} w={124} h={44} title="EXTENSION" sub="COMPANY TAGS" />
+        <path className="ln ln-thin s-d" d="M78 204 V240" />
+        <path className="arrowhead s-f" d={headD(78, 248)} />
+      </g>
+
+      <g {...hover("db")}>
+        <path className="fill-film s-f" d="M50 256 V356 A100 12 0 0 0 250 356 V256 Z" />
+        <ellipse className="fill-film s-f" cx="150" cy="256" rx="100" ry="12" />
+        <ellipse className="ln ln-med s-d" cx="150" cy="256" rx="100" ry="12" />
+        <path className="ln ln-med s-d" d="M50 256 V356 A100 12 0 0 0 250 356 V256" />
+        <text className="t-ink s-f" x="150" y="286" fontSize="12" textAnchor="middle">POSTGRESQL</text>
+        <path className="ln ln-thin s-d" d="M66 296 H234 M66 316 H234 M66 336 H234" />
+        <text className="s-f" x="150" y="310" fontSize="10" textAnchor="middle">PROBLEMS</text>
+        <text className="s-f" x="150" y="330" fontSize="10" textAnchor="middle">COMPANY TAGS</text>
+        <text className="s-f" x="150" y="350" fontSize="10" textAnchor="middle">PROGRESS</text>
+        <path className="ln ln-thin s-d" d="M150 368 V388" />
+        <path className="arrowhead s-f" d={headD(150, 396)} />
+      </g>
+
+      <g {...hover("app")}>
+        <text className="t-ink s-f" x="160" y="388" fontSize="12">NEXT.JS APP</text>
+        <rect className="fill-film s-f" x="40" y="396" width="220" height="146" />
+        <rect className="ln ln-med s-d" x="40" y="396" width="220" height="146" />
+        <path className="ln ln-thin s-d" d="M40 410 H260 M50 424 H250 M50 440 H250 M50 516 H250 M50 530 H250" />
+        <rect className="fill-film s-f" x="64" y="452" width="172" height="52" />
+        <rect className="ln ln-med s-d" x="64" y="452" width="172" height="52" />
+        <path className="ln ln-thin s-d" d="M74 466 H150 M74 480 H222 M74 492 H200" />
+        <text className="s-f" x="150" y="564" fontSize="10" textAnchor="middle">INFINITE SCROLL · MODALS</text>
+      </g>
+    </>
+  );
+}
+
+export function EcomPortrait({ hover }: { hover: HoverProps }) {
+  return (
+    <>
+      <g {...hover("store")}>
+        <Box x={8} y={10} w={132} h={52} title="STOREFRONT" sub="CUSTOMERS" />
+        <path className="ln ln-thin s-d" d="M74 62 V241 H94" />
+        <path className="arrowhead s-f" d={headR(102, 241)} />
+      </g>
+      <g {...hover("admin")}>
+        <Box x={160} y={10} w={132} h={52} title="ADMIN DASHBOARD" sub="STAFF" size={11} />
+        <path className="ln ln-thin s-d" d="M226 62 V241 H206" />
+        <path className="arrowhead s-f" d={headL(198, 241)} />
+      </g>
+
+      {/* Wall 1: JWT sign-in, a door on each route */}
+      <g {...hover("jwt")}>
+        <path className="ln ln-thick s-d" d="M4 104 H58 M90 104 H210 M242 104 H296" />
+        <path className="ln ln-thin s-d" d="M58 104 V72 M58 72 A32 32 0 0 1 90 104" />
+        <path className="ln ln-thin s-d" d="M210 104 V72 M210 72 A32 32 0 0 1 242 104" />
+        <text className="t-ink s-f" x="98" y="122" fontSize="11">JWT SIGN-IN</text>
+      </g>
+
+      {/* Wall 2: role check, only the admin route passes */}
+      <g {...hover("rbac")}>
+        <path className="ln ln-thick s-d" d="M100 160 H210 M242 160 H296" />
+        <path className="ln ln-thin s-d" d="M242 160 V128 M242 128 A32 32 0 0 0 210 160" />
+        <text className="t-ink s-f" x="100" y="152" fontSize="11">ROLE CHECK</text>
+        <text className="s-f" x="218" y="177" fontSize="9" textAnchor="end">ADMIN ONLY</text>
+      </g>
+
+      {/* Schema: crow's feet mark the "many" end */}
+      <g {...hover("schema")}>
+        <rect className="ln ln-thin ln-hidden s-f" x="4" y="196" width="292" height="296" />
+        <text className="s-f" x="12" y="213" fontSize="9.5">POSTGRESQL SCHEMA</text>
+        <Box x={102} y={226} w={96} h={30} title="USERS" />
+        <Box x={6} y={316} w={90} h={30} title="ADDRESSES" size={11} />
+        <Box x={105} y={316} w={90} h={30} title="CARTS" size={11} />
+        <Box x={204} y={316} w={90} h={30} title="ORDERS" size={11} />
+        <Box x={105} y={410} w={90} h={30} title="PRODUCTS" size={11} />
+        {/* users 1—n addresses, users 1—1 carts, users 1—n orders */}
+        <path className="ln ln-thin s-d" d="M126 256 V286 H51 V316 M150 256 V316 M174 256 V286 H249 V316" />
+        <path
+          className="ln ln-thin s-d"
+          d={`${crowTop(51, 316)} ${crowTop(249, 316)} M120 264 H132 M144 264 H156 M168 264 H180 M144 306 H156`}
+        />
+        {/* carts n—n products, orders n—n products */}
+        <path className="ln ln-thin s-d" d="M150 346 V410 M249 346 V425 H195" />
+        <path
+          className="ln ln-thin s-d"
+          d={`${crowBottom(150, 346)} ${crowTop(150, 410)} ${crowBottom(249, 346)} ${crowSide(195, 425, -1)}`}
+        />
+        <text className="s-f" x="150" y="474" fontSize="9.5" textAnchor="middle">REFERENTIAL INTEGRITY</text>
+      </g>
     </>
   );
 }

@@ -47,11 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-CA" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Marks JS as available before paint so drawings can start blank and draw themselves. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    <html lang="en-CA" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}

@@ -26,7 +26,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-        <div className="footer-small mono">
+        <div className="footer-small">
           <span>{footerData.copyright}</span>
           <span>{footerData.colophon}</span>
         </div>

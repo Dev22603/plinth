@@ -1,5 +1,4 @@
 import DetailFig from "./drawings/DetailFig";
-import SheetStrip from "./SheetStrip";
 import { services, servicesIntro, sheetNo, pad2 } from "../lib/data";
 
 export default function Services() {
@@ -8,7 +7,9 @@ export default function Services() {
     <section className="section" id="services" aria-labelledby="services-title">
       <div className="wrap">
         <div className="sec-head">
-          <h2 id="services-title">{servicesIntro.heading}</h2>
+          <h2 id="services-title">
+            <span className="h-ref">{servicesIntro.ref}:</span> {servicesIntro.heading}
+          </h2>
           <p>{servicesIntro.lede}</p>
         </div>
 
@@ -34,6 +35,11 @@ export default function Services() {
               </div>
               <div className="det-body">
                 <p>{s.body}</p>
+                {s.skip ? (
+                  <p className="det-skip">
+                    <strong>When we’d say skip it:</strong> {s.skip}
+                  </p>
+                ) : null}
               </div>
               <dl className="det-stack">
                 <dt>Typical parts</dt>
@@ -48,8 +54,6 @@ export default function Services() {
             </article>
           ))}
         </div>
-
-        <SheetStrip id="services" extra="Details 1–4" />
       </div>
     </section>
   );

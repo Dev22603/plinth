@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "../../lib/gsap";
 import { services, drawing } from "../../lib/data";
 
@@ -24,56 +24,109 @@ type Callout = { n: number; cx: number; cy: number; lead: string };
 const CALLOUTS: Callout[] = [
   { n: 1, cx: 506, cy: 122, lead: "M506 135 V166" },
   { n: 2, cx: 158, cy: 172, lead: "M171 174 L196 180" },
-  { n: 3, cx: 58, cy: 336, lead: "M66 346 L86 382" },
+  { n: 3, cx: 120, cy: 338, lead: "M120 351 V378" },
   { n: 4, cx: 606, cy: 338, lead: "M593 338 H528" },
 ];
 
 const CHAIN = [138, 300, 309, 368, 440];
 
+// Three feeds into the footing: centre line y, label
+const PIPES = [
+  { y: 383, label: "FORMS" },
+  { y: 404, label: "SHEETS" },
+  { y: 425, label: "APIS" },
+];
+
+const canHover = () => typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches;
+// On touch screens and phones, a first tap marks a part instead of jumping away from the drawing.
+const tapMode = () => typeof window !== "undefined" && window.matchMedia("(hover: none), (max-width: 700px)").matches;
+
 export default function HeroDrawing() {
   const boxRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const touched = useRef(false);
   const [hot, setHot] = useState(0);
+  const [tapped, setTapped] = useState(0);
+
+  // Keep annotation lettering at a readable size whatever width the drawing renders at:
+  // --k is user units per CSS pixel, used by .d-label in globals.css.
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width > 0 && height > 0) svg.style.setProperty("--k", Math.max(W / width, H / height).toFixed(3));
+    });
+    ro.observe(svg);
+    return () => ro.disconnect();
+  }, []);
 
   useGSAP(
     () => {
       const root = boxRef.current;
       if (!root) return;
       const mm = gsap.matchMedia();
+      // The drawing ships fully drawn in the HTML. It is only hidden and redrawn here, when motion is allowed,
+      // and only if the page came alive early enough that the redraw reads as the drawing appearing.
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const q = gsap.utils.selector(root);
         const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
-        tl.from(q(".s-con"), { drawSVG: 0, duration: 0.7, stagger: 0.08 }, 0)
-          .from(q(".s-fade"), { opacity: 0, duration: 0.6 }, 0.1)
-          .from(q(".s-ground"), { drawSVG: "50% 50%", duration: 0.55 }, 0.25)
-          .from(q(".s-ink"), { drawSVG: 0, duration: 0.34, stagger: 0.11 }, 0.5)
-          .from(q(".s-detail"), { drawSVG: 0, duration: 0.22, stagger: 0.022 }, 1.15)
-          .from(q(".s-pipe"), { drawSVG: 0, duration: 0.45, stagger: 0.05, ease: "power1.out" }, 1.35)
-          .from(q(".s-fill"), { opacity: 0, duration: 0.45, stagger: 0.05 }, 1.65)
-          .from(q(".s-hidden"), { opacity: 0, duration: 0.3, stagger: 0.06 }, 1.85)
-          .from(q(".s-dim"), { drawSVG: 0, duration: 0.22, stagger: 0.018 }, 1.95)
-          .from(q(".s-text"), { opacity: 0, duration: 0.3, stagger: 0.03 }, 2.0)
-          .from(q(".s-co"), { drawSVG: 0, duration: 0.3, stagger: 0.08 }, 2.1)
-          .from(q(".s-conum"), { opacity: 0, duration: 0.2, stagger: 0.08 }, 2.3);
-        root.classList.add("is-ready");
+        const early = performance.now() < 1000;
+        if (early) {
+          tl.from(q(".s-con"), { drawSVG: 0, duration: 0.7, stagger: 0.08 }, 0)
+            .from(q(".s-fade"), { opacity: 0, duration: 0.6 }, 0.1)
+            .from(q(".s-ground"), { drawSVG: "50% 50%", duration: 0.55 }, 0.25)
+            .from(q(".s-ink"), { drawSVG: 0, duration: 0.34, stagger: 0.11 }, 0.5)
+            .from(q(".s-detail"), { drawSVG: 0, duration: 0.22, stagger: 0.022 }, 1.15)
+            .from(q(".s-pipe"), { drawSVG: 0, duration: 0.45, stagger: 0.05, ease: "power1.out" }, 1.35)
+            .from(q(".s-fill"), { opacity: 0, duration: 0.45, stagger: 0.05 }, 1.65)
+            .from(q(".s-hidden"), { opacity: 0, duration: 0.3, stagger: 0.06 }, 1.85)
+            .from(q(".s-dim"), { drawSVG: 0, duration: 0.22, stagger: 0.018 }, 1.95)
+            .from(q(".s-text"), { opacity: 0, duration: 0.3, stagger: 0.03 }, 2.0)
+            .from(q(".s-co"), { drawSVG: 0, duration: 0.3, stagger: 0.08 }, 2.1)
+            .from(q(".s-conum"), { opacity: 0, duration: 0.2, stagger: 0.08 }, 2.3);
+        }
+        // Then redline one callout once, so visitors find out the parts answer back.
+        tl.call(() => !touched.current && setHot((h) => (h === 0 ? 4 : h)), [], early ? 3.0 : 1.2).call(
+          () => !touched.current && setHot((h) => (h === 4 ? 0 : h)),
+          [],
+          early ? 5.4 : 3.6
+        );
         return () => tl.kill();
-      });
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        root.classList.add("is-ready");
       });
     },
     { scope: boxRef }
   );
 
-  const active = hot ? services[hot - 1] : null;
-  const on = (n: number) => ({
-    onMouseEnter: () => setHot(n),
-    onMouseLeave: () => setHot(0),
+  const mark = (n: number) => {
+    touched.current = true;
+    setHot(n);
+  };
+
+  // Shared behaviour for every way into a service: callouts, parts, and the key.
+  const handlers = (n: number, isLink = true) => ({
+    onMouseEnter: () => canHover() && mark(n),
+    onMouseLeave: () => canHover() && setHot(0),
+    onFocus: (e: React.FocusEvent<Element>) => e.currentTarget.matches(":focus-visible") && mark(n),
+    onBlur: () => canHover() && setHot(0),
+    onClick: (e: React.MouseEvent<Element>) => {
+      if (!tapMode()) return;
+      if (!isLink || tapped !== n) {
+        e.preventDefault();
+        setTapped(n);
+        mark(n);
+      }
+    },
   });
+
+  const active = hot ? services[hot - 1] : null;
+  const picked = tapped ? services[tapped - 1] : null;
 
   return (
     <>
-      <div className="dwg-box" ref={boxRef} data-drawing style={{ position: "relative" }}>
+      <div className="dwg-box" ref={boxRef} style={{ position: "relative" }}>
         <svg
+          ref={svgRef}
           className="dwg hero-dwg"
           viewBox={`0 0 ${W} ${H}`}
           data-hot={hot || undefined}
@@ -125,9 +178,9 @@ export default function HeroDrawing() {
           <rect className="fill-ink s-fill" x="170" y="300" width="400" height="9" />
 
           {/* Masks inside the section for chambers and labels */}
-          <rect className="fill-film s-fill" x="236" y="380" width="78" height="48" />
+          <rect className="fill-film s-fill" x="236" y="378" width="78" height="52" />
           <rect className="fill-film s-fill" x="440" y="383" width="54" height="37" />
-          <rect className="fill-film s-fill" x="512" y="397" width="72" height="16" />
+          <rect className="fill-film s-fill" x="500" y="395" width="88" height="20" />
           <rect className="fill-film s-fill" x="404" y="320" width="124" height="36" />
 
           {/* Plinth outlines: footing (data), base (logic), cap (auth) */}
@@ -136,7 +189,7 @@ export default function HeroDrawing() {
           <rect className="ln ln-med s-ink" x="170" y="300" width="400" height="9" />
 
           {/* 2 — Web platform */}
-          <g data-part="2" {...on(2)}>
+          <g data-part="2" {...handlers(2, false)}>
             <rect className="fill-film s-fill" x="196" y="138" width="244" height="162" />
             <rect className="ln ln-thick s-ink" x="196" y="138" width="244" height="162" />
             <path className="ln ln-thin s-detail" d="M196 156 H440" />
@@ -152,7 +205,7 @@ export default function HeroDrawing() {
           </g>
 
           {/* 1 — Flutter app */}
-          <g data-part="1" {...on(1)}>
+          <g data-part="1" {...handlers(1, false)}>
             <rect className="fill-film s-fill" x="470" y="166" width="72" height="134" rx="10" />
             <rect className="ln ln-thick s-ink" x="470" y="166" width="72" height="134" rx="10" />
             <rect className="ln ln-thin s-detail" x="477" y="181" width="58" height="104" rx="2" />
@@ -164,43 +217,43 @@ export default function HeroDrawing() {
           </g>
 
           {/* 3 — Pipelines in from forms, sheets and APIs; hidden runs to the cleaning step inside the footing */}
-          <g data-part="3" {...on(3)}>
-            <path className="ln ln-med s-pipe" d="M30 386 H150" />
-            <path className="ln ln-med s-pipe" d="M30 396 H150" />
-            <path className="ln ln-med s-pipe" d="M30 412 H150" />
-            <path className="ln ln-med s-pipe" d="M30 422 H150" />
-            <rect className="ln ln-thin s-detail" x="84" y="381" width="6" height="20" />
-            <rect className="ln ln-thin s-detail" x="84" y="407" width="6" height="20" />
-            <path className="ln ln-thin s-detail" d="M106 384 L120 398 L120 384 L106 398 Z" />
-            <path className="arrowhead s-fill" d="M50 387.5 L60 391 L50 394.5 Z" />
-            <path className="arrowhead s-fill" d="M50 413.5 L60 417 L50 420.5 Z" />
-            <path className="ln ln-thin ln-hidden s-hidden" d="M150 386 H236 M150 396 H236 M150 412 H236 M150 422 H236" />
-            <rect className="ln ln-thin ln-hidden s-hidden" x="236" y="380" width="78" height="48" />
-            <text className="t-ink s-text" x="275" y="408" fontSize="9.5" textAnchor="middle">CLEAN</text>
+          <g data-part="3" {...handlers(3, false)}>
+            {PIPES.map((p) => (
+              <g key={p.y}>
+                <path className="ln ln-med s-pipe" d={`M96 ${p.y - 4} H150 M96 ${p.y + 4} H150`} />
+                <path className="ln ln-thin s-detail" d={`M96 ${p.y - 7} V${p.y + 7}`} />
+                <path className="arrowhead s-fill" d={`M118 ${p.y - 3} L128 ${p.y} L118 ${p.y + 3} Z`} />
+                <text className="d-label s-text" x="88" y={p.y + 4.5} textAnchor="end">
+                  {p.label}
+                </text>
+              </g>
+            ))}
+            <path className="ln ln-thin ln-hidden s-hidden" d="M150 383 H236 M150 404 H236 M150 425 H236" />
+            <rect className="ln ln-thin ln-hidden s-hidden" x="236" y="378" width="78" height="52" />
+            <text className="t-ink s-text" x="275" y="408" fontSize="12" textAnchor="middle">CLEAN</text>
             <path className="ln ln-thin ln-hidden s-hidden" d="M314 404 H360" />
-            <text className="d-label s-text" x="30" y="374" fontSize="9">FORMS, SHEETS, APIS</text>
           </g>
 
           {/* 4 — AI service in the logic course, reading your documents in the footing */}
-          <g data-part="4" {...on(4)}>
+          <g data-part="4" {...handlers(4, false)}>
             <rect className="ln ln-med s-ink" x="404" y="320" width="124" height="36" />
-            <text className="t-ink s-text" x="466" y="342" fontSize="10" textAnchor="middle">AI SERVICE</text>
+            <text className="t-ink s-text" x="466" y="342.5" fontSize="12" textAnchor="middle">AI SERVICE</text>
             <path className="ln ln-thin ln-hidden s-hidden" d="M466 356 V383" />
             <path className="ln ln-thin s-detail" d="M440 383 H486 L494 391 V420 H440 Z M486 383 V391 H494" />
-            <text className="t-ink s-text" x="466" y="408" fontSize="9" textAnchor="middle">DOCS</text>
+            <text className="t-ink s-text" x="466" y="408" fontSize="12" textAnchor="middle">DOCS</text>
           </g>
 
-          <text className="t-ink s-text" x="548" y="408.5" fontSize="9" textAnchor="middle">POSTGRESQL</text>
+          <text className="t-ink s-text" x="544" y="409" fontSize="12" textAnchor="middle">POSTGRESQL</text>
 
           {/* Dimension chain: the four layers */}
           <g>
             <path className="ln ln-dim s-dim" d="M446 138 H646 M576 300 H646 M560 309 H646 M596 368 H646 M634 440 H646" />
             <path className="ln ln-dim s-dim" d="M640 138 V440" />
             <path className="ln ln-dim s-dim" d={CHAIN.map((y) => tick(640, y)).join(" ")} />
-            <text className="d-label s-text" x="654" y="222" fontSize="10.5">{drawing.layers[0].label.toUpperCase()}</text>
-            <text className="d-label s-text" x="654" y="307" fontSize="10.5">{drawing.layers[1].label.toUpperCase()}</text>
-            <text className="d-label s-text" x="654" y="342" fontSize="10.5">{drawing.layers[2].label.toUpperCase()}</text>
-            <text className="d-label s-text" x="654" y="407" fontSize="10.5">{drawing.layers[3].label.toUpperCase()}</text>
+            <text className="d-label s-text" x="652" y="223">{drawing.layers[0].label.toUpperCase()}</text>
+            <text className="d-label s-text" x="652" y="309">{drawing.layers[1].label.toUpperCase()}</text>
+            <text className="d-label s-text" x="652" y="343">{drawing.layers[2].label.toUpperCase()}</text>
+            <text className="d-label s-text" x="652" y="409">{drawing.layers[3].label.toUpperCase()}</text>
           </g>
 
           {/* Overall dimension across the screens */}
@@ -208,7 +261,7 @@ export default function HeroDrawing() {
             <path className="ln ln-dim s-dim" d="M196 132 V88 M542 160 V88" />
             <path className="ln ln-dim s-dim" d="M190 96 H548" />
             <path className="ln ln-dim s-dim" d={`${tick(196, 96)} ${tick(542, 96)}`} />
-            <text className="d-label s-text" x="369" y="86" fontSize="10.5" textAnchor="middle">
+            <text className="d-label s-text" x="369" y="86" textAnchor="middle">
               WEB + MOBILE · ONE BACKEND
             </text>
           </g>
@@ -217,17 +270,7 @@ export default function HeroDrawing() {
           {CALLOUTS.map((c) => {
             const s = services[c.n - 1];
             return (
-              <a
-                key={c.n}
-                href={`#detail-${s.id}`}
-                className="co"
-                data-co={c.n}
-                aria-label={`Detail ${c.n}: ${s.label}`}
-                onMouseEnter={() => setHot(c.n)}
-                onMouseLeave={() => setHot(0)}
-                onFocus={() => setHot(c.n)}
-                onBlur={() => setHot(0)}
-              >
+              <a key={c.n} href={`#detail-${s.id}`} className="co" data-co={c.n} aria-label={`Detail ${c.n}: ${s.label}`} {...handlers(c.n)}>
                 <path className="co-lead s-co" d={c.lead} />
                 <circle className="co-ring s-co" cx={c.cx} cy={c.cy} r="13" />
                 <g className="s-conum">
@@ -238,7 +281,7 @@ export default function HeroDrawing() {
           })}
         </svg>
 
-        <div className={`annot${active ? " on" : ""}`} style={{ left: 0, top: 0 }} aria-hidden="true">
+        <div className={`annot${active ? " on" : ""}`} aria-hidden="true">
           {active ? (
             <>
               <span className="mono">Detail {hot} · {active.label}</span>
@@ -251,20 +294,26 @@ export default function HeroDrawing() {
       <ol className="key" aria-label="Key to callouts">
         {services.map((s, i) => (
           <li key={s.id}>
-            <a
-              href={`#detail-${s.id}`}
-              className={hot === i + 1 ? "is-hot" : undefined}
-              onMouseEnter={() => setHot(i + 1)}
-              onMouseLeave={() => setHot(0)}
-              onFocus={() => setHot(i + 1)}
-              onBlur={() => setHot(0)}
-            >
+            <a href={`#detail-${s.id}`} className={hot === i + 1 ? "is-hot" : undefined} {...handlers(i + 1)}>
               <span className="n">{i + 1}</span>
               {s.callout}
             </a>
           </li>
         ))}
       </ol>
+
+      {/* Touch screens: what a tapped number is, with the way on to its detail */}
+      <div className="key-note" aria-live="polite">
+        {picked ? (
+          <>
+            <span className="mono">Detail {tapped} · {picked.label}</span>
+            <p>{picked.heading}</p>
+            <a href={`#detail-${picked.id}`}>Read detail {tapped}</a>
+          </>
+        ) : (
+          <p className="key-hint">Tap a number to mark it on the drawing.</p>
+        )}
+      </div>
     </>
   );
 }

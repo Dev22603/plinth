@@ -76,28 +76,46 @@ export default function DetailFig({ id, label }: { id: string; label: string }) 
         </g>
       )}
 
+      {/* A typical AI job: an emailed order is read by an LLM into an order record.
+          When the model is not sure, the order goes to a person, who confirms it into the record. */}
       {id === "ai" && (
         <g>
-          <path className="ln ln-thin" d="M20 30 H66 L72 36 V102" />
-          <path className="ln ln-med" d="M12 38 H58 L66 46 V112 H12 Z M58 38 V46 H66" />
-          <path className="ln ln-thin" d="M20 58 H58 M20 68 H58 M20 78 H50 M20 88 H58 M20 98 H44" />
-          <text x="40" y="130" fontSize="8.5" textAnchor="middle">YOUR DOCS</text>
-          <path className="ln ln-thin" d="M72 74 H93" />
-          <path className="arrowhead" d={head(100, 74, "r")} />
-          <rect className="ln ln-med" x="100" y="54" width="62" height="40" />
-          <text className="t-ink" x="131" y="78" fontSize="10" textAnchor="middle">LLM</text>
-          <path className="ln ln-thin" d="M162 74 H179" />
-          <path className="arrowhead" d={head(186, 74, "r")} />
-          <rect className="ln ln-thin" x="186" y="34" width="64" height="18" />
-          <rect className="ln ln-thin" x="186" y="58" width="64" height="18" />
-          <rect className="ln ln-thin" x="186" y="82" width="64" height="18" />
-          <path className="ln ln-thin" d="M208 34 V100" />
-          <text x="197" y="46" fontSize="7.5" textAnchor="middle">A</text>
-          <text x="197" y="70" fontSize="7.5" textAnchor="middle">B</text>
-          <text x="197" y="94" fontSize="7.5" textAnchor="middle">C</text>
-          <path className="ln ln-med" d="M188 124 L194 130 L204 116" />
-          <text x="212" y="128" fontSize="8.5">TESTED</text>
-          <text x="186" y="146" fontSize="8.5">ON REAL CASES</text>
+          {/* In: the emailed order */}
+          <rect className="ln ln-med" x="8" y="44" width="58" height="38" />
+          <path className="ln ln-thin" d="M8 44 L37 66 L66 44" />
+          <text x="37" y="98" fontSize="8.5" textAnchor="middle">EMAILED</text>
+          <text x="37" y="109" fontSize="8.5" textAnchor="middle">ORDER</text>
+          <path className="ln ln-thin" d="M66 63 H81" />
+          <path className="arrowhead" d={head(88, 63, "r")} />
+
+          {/* The model reads it */}
+          <rect className="ln ln-med" x="88" y="46" width="56" height="34" />
+          <text className="t-ink" x="116" y="62" fontSize="10" textAnchor="middle">LLM</text>
+          <text x="116" y="74" fontSize="7.5" textAnchor="middle">READS IT</text>
+          <path className="ln ln-thin" d="M144 63 H159" />
+          <path className="arrowhead" d={head(166, 63, "r")} />
+
+          {/* Out: the order record, field by field */}
+          <rect className="ln ln-med" x="166" y="22" width="86" height="78" />
+          <rect className="fill-ink" x="166" y="22" width="86" height="3" />
+          <text className="t-ink" x="209" y="36" fontSize="8" textAnchor="middle">ORDER RECORD</text>
+          <path className="ln ln-thin" d="M166 41 H252 M166 60 H252 M166 79 H252 M222 41 V100" />
+          <text x="171" y="54" fontSize="7.5">CUSTOMER</text>
+          <text x="171" y="73" fontSize="7.5">ITEMS</text>
+          <text x="171" y="92" fontSize="7.5">DATE</text>
+          <path className="ln ln-thin" d="M227 51 H247 M227 70 H243 M227 89 H239" />
+
+          {/* Check: not sure → a person confirms */}
+          <path className="ln ln-thin ln-hidden" d="M116 80 V130 H143" />
+          <path className="arrowhead" d={head(150, 130, "r")} />
+          <text x="121" y="108" fontSize="8">NOT SURE</text>
+          <rect className="ln ln-med" x="150" y="118" width="102" height="24" />
+          <text className="t-ink" x="201" y="134" fontSize="8.5" textAnchor="middle">A PERSON CHECKS</text>
+          <path className="ln ln-thin" d="M236 118 V107" />
+          <path className="arrowhead" d={head(236, 100, "u")} />
+
+          <path className="ln ln-med" d="M8 156 L13 161 L21 150" />
+          <text x="27" y="160" fontSize="8">TESTED ON REAL EXAMPLES</text>
         </g>
       )}
     </svg>

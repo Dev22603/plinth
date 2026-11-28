@@ -1,6 +1,5 @@
 import ZoneFrame from "./ZoneFrame";
 import SitePlan from "./drawings/SitePlan";
-import SheetStrip from "./SheetStrip";
 import { studio, sheetNo, pad2 } from "../lib/data";
 
 export default function Studio() {
@@ -10,7 +9,9 @@ export default function Studio() {
       <div className="wrap">
         <div className="studio-grid">
           <div className="studio-copy">
-            <h2 id="studio-title">{studio.heading}</h2>
+            <h2 id="studio-title">
+              <span className="h-ref">{studio.ref}:</span> {studio.heading}
+            </h2>
             {studio.body.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -39,7 +40,6 @@ export default function Studio() {
             </ZoneFrame>
           </div>
         </div>
-        <SheetStrip id="studio" extra="Mountain Time" />
       </div>
     </section>
   );

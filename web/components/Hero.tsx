@@ -27,14 +27,6 @@ export default function Hero() {
                 </a>
               </div>
               <p className="hero-where">{hero.where}</p>
-              <div className="notes">
-                <h2>{hero.notesTitle}</h2>
-                <ol>
-                  {hero.notes.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ol>
-              </div>
             </div>
 
             <div className="hero-sheet">
@@ -49,7 +41,18 @@ export default function Hero() {
                   <em>Scale {drawing.scale}</em>
                 </div>
               </div>
-              <dl className="tb" aria-label="Title block">
+              {/* Title block: the general notes sit in it, as they do on a real sheet */}
+              <dl className="tb tb-hero" aria-label="Title block">
+                <div className="tb-notes">
+                  <dt>{hero.notesTitle}</dt>
+                  <dd>
+                    <ol>
+                      {hero.notes.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ol>
+                  </dd>
+                </div>
                 <div className="tb-brand">
                   <dt>Studio</dt>
                   <dd>
@@ -60,10 +63,6 @@ export default function Hero() {
                 <div>
                   <dt>Drawing</dt>
                   <dd>{drawing.title}</dd>
-                </div>
-                <div>
-                  <dt>Scale</dt>
-                  <dd>{drawing.scale}</dd>
                 </div>
                 <div>
                   <dt>Sheet</dt>
@@ -79,7 +78,7 @@ export default function Hero() {
                   <dt>Site</dt>
                   <dd>{drawing.site}</dd>
                 </div>
-                <div className="wide">
+                <div>
                   <dt>Issued</dt>
                   <dd>
                     <time dateTime={issued}>{issued}</time>

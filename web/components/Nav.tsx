@@ -60,7 +60,7 @@ export default function Nav() {
           <ol aria-label="Sheet index">
             {index.map((s) => {
               const n = sheets.findIndex((x) => x.id === s.id) + 1;
-              const href = s.id === "work-dsa-tracker" ? "#work" : `#${s.id}`;
+              const href = s.id === "work-ecommerce" ? "#work" : `#${s.id}`;
               return (
                 <li key={s.id}>
                   <a href={href} onClick={() => setOpen(false)}>
