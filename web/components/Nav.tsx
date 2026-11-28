@@ -39,7 +39,7 @@ export default function Nav() {
     <header className="nav">
       <div className="wrap nav__in">
         <a href="#top" className="logo" aria-label="Plinth, back to top">
-          <Ink>Plinth</Ink>
+          <Ink fine>Plinth</Ink>
         </a>
         <nav aria-label="Main">
           <ul className="nav__links">
@@ -90,8 +90,8 @@ export default function Nav() {
             <a className="btn btn--pink" href={contactData.formUrl} target="_blank" rel="noopener noreferrer">
               {contactData.cta}
             </a>
-            <a className="tlink" href={`mailto:${footerData.email}`}>
-              {footerData.email}
+            <a className="btn btn--line" href={`mailto:${footerData.email}`}>
+              Email us
             </a>
           </div>
         </div>

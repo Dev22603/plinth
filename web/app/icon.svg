@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The P of the Plinth wordmark (Mattone Black), printed in two inks:
+       Riso Blue, Fluorescent Pink a hair out of register, and the overprint where they cross. -->
+  <defs>
+    <path id="p" d="M58 0H368V220H724C877 220 975 326 975 491C975 649 877 750 724 750H58ZM554 420H368V550H547C619 550 655 536 655 485C655 436 620 420 554 420Z"/>
+    <clipPath id="b">
+      <use href="#p" transform="translate(-1.6 1) matrix(.05 0 0 -.05 6.2 50.75)"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#F7F6F1"/>
+  <use href="#p" fill="#0078BF" transform="translate(-1.6 1) matrix(.05 0 0 -.05 6.2 50.75)"/>
+  <use href="#p" fill="#FF48B0" transform="translate(1.6 -1) matrix(.05 0 0 -.05 6.2 50.75)"/>
+  <g clip-path="url(#b)">
+    <use href="#p" fill="#002284" transform="translate(1.6 -1) matrix(.05 0 0 -.05 6.2 50.75)"/>
+  </g>
+</svg>

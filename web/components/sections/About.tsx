@@ -1,7 +1,10 @@
+import type { CSSProperties } from "react";
 import { Ink } from "../ink/Ink";
 import { about } from "../../lib/data";
 
 // Alberta, equirectangular at 54.5°N. Points are [degrees west, degrees north].
+const VW = 360;
+const VH = 560;
 const S = 46;
 const K = Math.cos((54.5 * Math.PI) / 180);
 const px = (w: number, n: number) => [30 + (120 - w) * K * S, 24 + (60 - n) * S] as const;
@@ -16,6 +19,9 @@ const d = BORDER.map(([w, n], i) => `${i ? "L" : "M"}${px(w, n).map((v) => v.toF
 const EDM = px(113.49, 53.55);
 const RD = px(113.81, 52.27);
 
+/** Position an HTML label at viewBox coordinates, so labels keep a fixed, readable size. */
+const at = (x: number, y: number): CSSProperties => ({ left: `${(x / VW) * 100}%`, top: `${(y / VH) * 100}%` });
+
 function AlbertaMap() {
   return (
     <div
@@ -23,7 +29,7 @@ function AlbertaMap() {
       role="img"
       aria-label="Map of Alberta marking Edmonton and Red Deer, about 150 kilometres apart on Highway 2."
     >
-      <svg className="fig__blue" viewBox="0 0 360 560" aria-hidden="true">
+      <svg className="map__blue" viewBox={`0 0 ${VW} ${VH}`} aria-hidden="true">
         <defs>
           <pattern id="ab-dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <circle cx="4.5" cy="4.5" r="2.5" fill="var(--blue)" />
@@ -32,25 +38,25 @@ function AlbertaMap() {
         <path d={d} fill="url(#ab-dots)" />
         <path d={d} fill="none" stroke="var(--blue)" strokeWidth="3" strokeLinejoin="round" />
       </svg>
-      <svg className="fig__pink" viewBox="0 0 360 560" aria-hidden="true">
+      <svg className="map__pink" viewBox={`0 0 ${VW} ${VH}`} aria-hidden="true">
         <line x1={EDM[0]} y1={EDM[1]} x2={RD[0]} y2={RD[1]} stroke="var(--pink)" strokeWidth="5" />
         <circle cx={EDM[0]} cy={EDM[1]} r="11" fill="var(--pink)" />
         <circle cx={RD[0]} cy={RD[1]} r="11" fill="var(--pink)" />
+        <circle cx={EDM[0]} cy={EDM[1]} r="4" fill="var(--over)" />
+        <circle cx={RD[0]} cy={RD[1]} r="4" fill="var(--over)" />
       </svg>
-      <svg className="fig__text" viewBox="0 0 360 560" aria-hidden="true">
-        <text className="t-display" x="52" y="96" fontSize="30" fill="var(--deep)" style={{ fontFamily: "var(--f-display)" }}>
-          Alberta
-        </text>
-        <text x={EDM[0] + 20} y={EDM[1] + 6} fontSize="19" fontWeight="700" fill="var(--deep)">
-          Edmonton
-        </text>
-        <text x={RD[0] + 20} y={RD[1] + 6} fontSize="19" fontWeight="700" fill="var(--deep)">
-          Red Deer
-        </text>
-        <text className="t-data" x={RD[0] + 20} y={(EDM[1] + RD[1]) / 2 + 5} fontSize="13" fill="var(--deep)">
-          about 150 km
-        </text>
-      </svg>
+      <span className="map__lbl map__lbl--region" style={at(46, 70)} aria-hidden="true">
+        Alberta
+      </span>
+      <span className="map__lbl" style={at(EDM[0] - 18, EDM[1])} aria-hidden="true">
+        Edmonton
+      </span>
+      <span className="map__lbl" style={at(RD[0] - 18, RD[1])} aria-hidden="true">
+        Red Deer
+      </span>
+      <span className="map__lbl map__lbl--data" style={at(Math.min(EDM[0], RD[0]) - 14, (EDM[1] + RD[1]) / 2)} aria-hidden="true">
+        about 150 km
+      </span>
     </div>
   );
 }

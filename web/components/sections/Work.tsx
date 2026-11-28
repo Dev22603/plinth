@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { Ink } from "../ink/Ink";
 import { DsaFigure, ShopFigure } from "./Figures";
-import { caseStudies } from "../../lib/data";
+import { caseStudies, workHead } from "../../lib/data";
 
 const FIGS: Record<string, () => JSX.Element> = {
   "dsa-tracker": DsaFigure,
@@ -12,13 +12,11 @@ export default function Work() {
   return (
     <section className="section" id="work" aria-labelledby="work-title">
       <div className="wrap">
-        <header className="sec-head">
+        <header className="head">
           <Ink as="h2" id="work-title" className="h2">
-            Things we’ve built
+            {workHead.heading}
           </Ink>
-          <p className="lede">
-            Two platforms, start to finish. Where the inks overlap in each drawing is where the systems join.
-          </p>
+          <p className="lede">{workHead.lede}</p>
         </header>
 
         {caseStudies.map((c, i) => {
@@ -31,6 +29,9 @@ export default function Work() {
                   {c.label}
                 </h3>
                 <p className="case__sub">{c.project}</p>
+                <p className="case__rel">
+                  <b>Relevant if</b> {c.relevant}
+                </p>
                 <p className="case__desc">{c.description}</p>
                 <div className="case__prose">
                   {c.prose.map((p) => (
@@ -42,13 +43,11 @@ export default function Work() {
                     <li key={s}>{s}</li>
                   ))}
                 </ul>
-                {c.links.live || c.links.demo ? (
+                {c.links.live ? (
                   <p style={{ marginTop: 20 }}>
-                    {c.links.live ? (
-                      <a className="tlink" href={c.links.live} target="_blank" rel="noopener noreferrer">
-                        Visit {c.label}
-                      </a>
-                    ) : null}
+                    <a className="tlink" href={c.links.live} target="_blank" rel="noopener noreferrer">
+                      Visit {c.label}
+                    </a>
                   </p>
                 ) : null}
               </div>

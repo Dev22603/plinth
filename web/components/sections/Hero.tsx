@@ -32,7 +32,7 @@ export default function Hero() {
       <CropMarks />
       <div className="hero__top">
         <div className="wrap hero__grid">
-          <Ink as="h1" id="hero-title" className="hero__h1">
+          <Ink as="h1" id="hero-title" className="hero__h1" live>
             {hero.lines.map((l, i) => (
               <span className="ln" key={l}>
                 {l}
@@ -40,6 +40,7 @@ export default function Hero() {
               </span>
             ))}
           </Ink>
+          <p className="hero__intro">{hero.intro}</p>
         </div>
         <PlinthFace />
       </div>
@@ -47,22 +48,20 @@ export default function Hero() {
       <div className="hero__slab">
         <div className="flood flood--pink" aria-hidden="true" />
         <div className="wrap hero__slab-in">
-          <p className="hero__intro">{hero.intro}</p>
-          <div className="hero__offer">
-            <p className="hero__offer-label">{hero.offerLabel}</p>
-            <ul>
-              {hero.offer.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          </div>
+          <ul className="hero__offer" aria-label="Services">
+            {hero.offer.map((o) => (
+              <li key={o}>{o}</li>
+            ))}
+          </ul>
           <div className="hero__act">
-            <a className="btn btn--deep" href={contactData.formUrl} target="_blank" rel="noopener noreferrer">
-              {hero.cta}
-            </a>
-            <p className="hero__mail">
-              {hero.emailLead} <a href={`mailto:${footerData.email}`}>{footerData.email}</a>
-            </p>
+            <div className="hero__btns">
+              <a className="btn btn--deep" href={contactData.formUrl} target="_blank" rel="noopener noreferrer">
+                {hero.cta}
+              </a>
+              <a className="btn btn--paper" href={`mailto:${footerData.email}`}>
+                {hero.emailCta}
+              </a>
+            </div>
             <p className="hero__note">{contactData.note}</p>
           </div>
         </div>
