@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useScope } from "./ScopeContext";
 import { PlinthMark } from "./Pictogram";
 
@@ -16,6 +16,9 @@ export default function Nav() {
   const { scope } = useScope();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
@@ -27,6 +30,10 @@ export default function Nav() {
     document.documentElement.style.overflow = open ? "hidden" : "";
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", esc);
+    // Focus moves into the menu when it opens and back to its button when it closes.
+    if (open) menu.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    else if (wasOpen.current) btn.current?.focus();
+    wasOpen.current = open;
     return () => window.removeEventListener("keydown", esc);
   }, [open]);
 
@@ -44,10 +51,11 @@ export default function Nav() {
           ))}
         </nav>
         <a href="#draft" className="nav-draft">
-          <span className="nav-draft-dot" aria-hidden="true" />
-          {scope.empty ? "Start your draft" : <>Your draft <span className="nav-draft-n">{scope.phases.length} steps</span></>}
+          <svg className="nav-draft-ico" viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M1.5 0.75h9v12.5h-9z M3.5 4.5h5 M3.5 7h5 M3.5 9.5h3" /></svg>
+          {scope.empty ? "Start your draft" : <>Your draft <span className="nav-draft-n">· {scope.phases.length} steps</span></>}
         </a>
         <button
+          ref={btn}
           type="button"
           className="menu-btn"
           aria-expanded={open}
@@ -57,7 +65,7 @@ export default function Nav() {
           {open ? "Close" : "Menu"}
         </button>
       </div>
-      <div id="menu" className="menu" data-open={open || undefined} hidden={!open}>
+      <div id="menu" ref={menu} className="menu" data-open={open || undefined} hidden={!open}>
         <nav aria-label="Mobile">
           <a href="#scope" onClick={() => setOpen(false)}>Scope tool</a>
           {LINKS.map((l) => (

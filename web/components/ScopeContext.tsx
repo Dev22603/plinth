@@ -10,9 +10,12 @@ type Ctx = {
   scope: Scope;
   link: string;
   touched: boolean;
+  /** How many answers the visitor has changed: the sheet's revision number is this + 1. */
+  edits: number;
   toggleNeed: (id: NeedId) => void;
   setStage: (id: StageId) => void;
   toggleWorry: (id: WorryId) => void;
+  applyPreset: (next: ScopeInput) => void;
 };
 
 const ScopeCtx = createContext<Ctx | null>(null);
@@ -21,6 +24,7 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
   const [input, setInput] = useState<ScopeInput>(DEFAULT_INPUT);
   const [base, setBase] = useState("https://plinth.agency/");
   const [touched, setTouched] = useState(false);
+  const [edits, setEdits] = useState(0);
 
   // A shared draft link (?need=web,ai&start=idea) opens with those answers.
   useEffect(() => {
@@ -30,25 +34,33 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
     setBase(window.location.origin + window.location.pathname);
   }, []);
 
+  const bump = useCallback(() => {
+    setTouched(true);
+    setEdits((n) => n + 1);
+  }, []);
   const toggleNeed = useCallback((id: NeedId) => {
-    setTouched(true);
+    bump();
     setInput((p) => ({ ...p, needs: p.needs.includes(id) ? p.needs.filter((x) => x !== id) : [...p.needs, id] }));
-  }, []);
+  }, [bump]);
   const setStage = useCallback((id: StageId) => {
-    setTouched(true);
+    bump();
     setInput((p) => ({ ...p, stage: id }));
-  }, []);
+  }, [bump]);
   const toggleWorry = useCallback((id: WorryId) => {
-    setTouched(true);
+    bump();
     setInput((p) => ({ ...p, worries: p.worries.includes(id) ? p.worries.filter((x) => x !== id) : [...p.worries, id] }));
-  }, []);
+  }, [bump]);
+  const applyPreset = useCallback((next: ScopeInput) => {
+    bump();
+    setInput({ needs: [...next.needs], stage: next.stage, worries: [...next.worries] });
+  }, [bump]);
 
   const scope = useMemo(() => buildScope(input), [input]);
   const link = `${base}${inputToQuery(input)}#draft`;
 
   const value = useMemo(
-    () => ({ input, scope, link, touched, toggleNeed, setStage, toggleWorry }),
-    [input, scope, link, touched, toggleNeed, setStage, toggleWorry],
+    () => ({ input, scope, link, touched, edits, toggleNeed, setStage, toggleWorry, applyPreset }),
+    [input, scope, link, touched, edits, toggleNeed, setStage, toggleWorry, applyPreset],
   );
   return (
     <ScopeCtx.Provider value={value}>

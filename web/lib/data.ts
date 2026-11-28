@@ -2,12 +2,14 @@ import config from "./site.config.json";
 
 // ─── Data-driven exports (source: site.config.json) ───────────────────────
 export const meta = config.meta;                 // title, description, url
-export const hero = config.hero;                 // hero headline + lede
-export const scoper = config.scoper;             // scoper questions, options and phase copy
+export const hero = config.hero;                 // offer headline, lede, tool heading
+export const scoper = config.scoper;             // scoper questions, presets, options and phase copy
+export const sendCopy = config.send;             // "Email this draft" + no-mail-app fallback
 export const caseStudies = config.work;          // project case studies
 export const services = config.services;         // service offerings
+export const sections = config.sections;         // section headings and ledes
 export const processSteps = config.process;      // what happens after a draft is sent
-export const about = config.about;               // studio + plinth idea
+export const about = config.about;               // studio + the base drawing
 export const contactData = config.contact;       // form url + reply note
 export const team = config.team;                 // team members (empty = hidden)
 export const testimonials = config.testimonials; // { show: bool, items: [] }

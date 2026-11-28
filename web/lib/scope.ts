@@ -17,6 +17,7 @@ export type Scope = {
   stackNote: string;
   questions: Question[];
   bigNote: string | null;
+  ai: boolean;
 };
 
 type PhaseCopy = { name: string; detail: string; gives: string; detailWithWeb?: string };
@@ -29,6 +30,15 @@ export const STAGES = scoper.stages as { id: StageId; label: string; hint: strin
 export const WORRIES = scoper.worries as {
   id: WorryId; label: string; title: string; answer: string; answerWithoutAi?: string; question: string;
 }[];
+
+export const PRESETS = scoper.presets as { id: string; label: string; needs: NeedId[]; stage: StageId; worries: WorryId[] }[];
+
+const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+/** The preset whose answers match the current input exactly, if any. */
+export function matchPreset(i: ScopeInput): string | null {
+  const p = PRESETS.find((x) => x.stage === i.stage && sameSet(x.needs, i.needs) && sameSet(x.worries, i.worries) && x.needs[0] === i.needs[0]);
+  return p ? p.id : null;
+}
 
 export const NEED_IDS = NEEDS.map((n) => n.id);
 export const STAGE_IDS = STAGES.map((s) => s.id);
@@ -54,7 +64,7 @@ export function buildScope({ needs, stage, worries }: ScopeInput): Scope {
   if (needs.length === 0) {
     return {
       empty: true, title: "", phases: [], milestone: "", concerns: [], stack: [], stackNote: "",
-      questions: [], bigNote: null,
+      questions: [], bigNote: null, ai: false,
     };
   }
 
@@ -113,6 +123,7 @@ export function buildScope({ needs, stage, worries }: ScopeInput): Scope {
     stackNote: stage === "live" ? scoper.sheet.stackNoteLive : scoper.sheet.stackNote,
     questions,
     bigNote,
+    ai: has("ai"),
   };
 }
 

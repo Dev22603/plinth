@@ -1,12 +1,15 @@
-import { processSteps } from "../lib/data";
+import { processSteps, sections } from "../lib/data";
 
+const T = sections.process;
+
+// Heading in the margin, the steps as ruled lines: the same margin-and-body layout as the draft.
 export default function Process() {
   return (
     <section id="process" className="section process" aria-labelledby="process-title">
-      <div className="wrap">
-        <div className="sec-head">
-          <h2 id="process-title" className="sec-title">What happens after you send it.</h2>
-          <p className="sec-lede">Four steps, in this order. Price and dates are agreed at step three, in writing, for the first milestone only.</p>
+      <div className="wrap process-grid">
+        <div className="process-head">
+          <h2 id="process-title" className="sec-title">{T.title}</h2>
+          <p className="sec-lede">{T.lede}</p>
         </div>
         <ol className="steps">
           {processSteps.map((s, i) => (

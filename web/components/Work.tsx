@@ -2,9 +2,11 @@
 
 import { useScope } from "./ScopeContext";
 import Pictogram from "./Pictogram";
-import { caseStudies } from "../lib/data";
+import { caseStudies, sections } from "../lib/data";
 import type { NeedId, WorryId } from "../lib/data";
 import { NEEDS, WORRIES } from "../lib/scope";
+
+const T = sections.work;
 
 type Node = { t: string; s?: string; main?: boolean };
 type Col = Node[];
@@ -73,8 +75,8 @@ export default function Work() {
     <section id="work" className="section work" aria-labelledby="work-title">
       <div className="wrap">
         <div className="sec-head">
-          <h2 id="work-title" className="sec-title">Two builds, filed the same way as your draft.</h2>
-          <p className="sec-lede">What was built, what it had to get right, and what it runs on. Where a build overlaps with your answers, it&apos;s marked.</p>
+          <h2 id="work-title" className="sec-title">{T.title}</h2>
+          <p className="sec-lede">{T.lede}</p>
         </div>
 
         <div className="cases">
@@ -85,6 +87,7 @@ export default function Work() {
             const matchW = handled.filter((w) => input.worries.includes(w));
             const live = c.links.live as string | null;
             const demo = c.links.demo as string | null;
+            const ai = c.ai as string | null;
             const links: { href: string; label: string }[] = [];
             if (live) links.push({ href: live, label: "Visit the live site" });
             if (demo) links.push({ href: demo, label: "Watch the demo" });
@@ -95,10 +98,25 @@ export default function Work() {
                     {c.label}
                     <span className="case-sub">{c.project}</span>
                   </h3>
+                  <p className="case-relevant">{c.relevant}</p>
                   <p className="case-desc">{c.description}</p>
+                  <div className="case-hard">
+                    <h4 className="case-hard-h">{T.hard}</h4>
+                    <p>{c.hard}</p>
+                  </div>
+                  {links.length > 0 && (
+                    <p className="case-links">
+                      {links.map((l) => <a key={l.href} className="text-link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+                    </p>
+                  )}
+                </div>
+                <div className="case-side">
+                  <div className="case-visual">
+                    <Flow id={c.id} />
+                  </div>
                   <dl className="case-meta">
                     <div>
-                      <dt>Built</dt>
+                      <dt>{T.built}</dt>
                       <dd className="tags">
                         {needs.map((n) => (
                           <span key={n} className="tag" data-match={input.needs.includes(n) || undefined}>
@@ -109,7 +127,7 @@ export default function Work() {
                       </dd>
                     </div>
                     <div>
-                      <dt>Had to get right</dt>
+                      <dt>{T.handled}</dt>
                       <dd className="tags">
                         {handled.map((w) => (
                           <span key={w} className="tag" data-match={input.worries.includes(w) || undefined}>
@@ -119,8 +137,14 @@ export default function Work() {
                         ))}
                       </dd>
                     </div>
+                    {ai && (
+                      <div>
+                        <dt>{T.ai}</dt>
+                        <dd className="case-ai">{ai}</dd>
+                      </div>
+                    )}
                     <div>
-                      <dt>Runs on</dt>
+                      <dt>{T.stack}</dt>
                       <dd className="stack stack-sm">
                         {c.stack.map((s) => <span key={s} className="stack-item">{s}</span>)}
                       </dd>
@@ -129,20 +153,9 @@ export default function Work() {
                   {(matchN.length > 0 || matchW.length > 0) && (
                     <p className="case-match">
                       <span className="swatch" aria-hidden="true" />
-                      Overlaps with your draft: {[...matchN.map((n) => NEEDS.find((x) => x.id === n)!.label.toLowerCase()), ...matchW.map((w) => WORRIES.find((x) => x.id === w)!.title.toLowerCase())].join(", ")}
+                      {T.overlap} {[...matchN.map((n) => NEEDS.find((x) => x.id === n)!.label.toLowerCase()), ...matchW.map((w) => WORRIES.find((x) => x.id === w)!.title.toLowerCase())].join(", ")}
                     </p>
                   )}
-                  {links.length > 0 && (
-                    <p className="case-links">
-                      {links.map((l) => <a key={l.href} className="text-link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
-                    </p>
-                  )}
-                </div>
-                <div className="case-visual">
-                  <Flow id={c.id} />
-                </div>
-                <div className="case-prose">
-                  {c.prose.map((p, i) => <p key={i}>{p}</p>)}
                 </div>
               </article>
             );

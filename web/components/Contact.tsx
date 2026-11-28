@@ -2,20 +2,18 @@
 
 import { useState } from "react";
 import { useScope } from "./ScopeContext";
-import { contactData, footerData } from "../lib/data";
-import { mailtoHref } from "../lib/scope";
+import SendDraft from "./SendDraft";
+import { contactData, footerData, scoper } from "../lib/data";
+import { copyText } from "../lib/clipboard";
 
 export default function Contact() {
-  const { input, scope, link } = useScope();
+  const { scope } = useScope();
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(footerData.email);
+    if (await copyText(footerData.email)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
-    } catch {
-      /* the address is visible to select by hand */
     }
   };
 
@@ -26,10 +24,7 @@ export default function Contact() {
           <h2 id="contact-title" className="contact-title">{contactData.title}</h2>
           <p className="contact-body">{contactData.body}</p>
           <div className="contact-actions">
-            <a className="btn btn-marker btn-lg" href={mailtoHref(input, scope, link)}>Email this draft</a>
-            <a className="btn btn-outline-light btn-lg" href={contactData.formUrl} target="_blank" rel="noopener noreferrer">
-              Open the project form
-            </a>
+            <SendDraft className="btn btn-paper btn-lg" formLink={scoper.sheet.formLink} />
           </div>
           <p className="contact-note">{contactData.note}</p>
         </div>

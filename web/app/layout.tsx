@@ -1,19 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Funnel_Sans, Newsreader } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { meta } from "../lib/data";
 
-const display = Funnel_Display({
+// The document speaks in Newsreader (what Plinth writes: headings, the draft, quotes);
+// the tool speaks in Funnel Sans (labels, controls, body copy); Commit Mono is for data only.
+const serif = Newsreader({
   subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-serif",
   display: "swap",
 });
 const sans = Funnel_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 const mono = localFont({
@@ -35,15 +38,20 @@ export const metadata: Metadata = {
     locale: "en_CA",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: meta.title,
+    description: meta.description,
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F1F1EE",
+  themeColor: "#E9E9E4",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-CA" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en-CA" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -2,31 +2,32 @@
 
 import { useScope } from "./ScopeContext";
 import Pictogram from "./Pictogram";
-import { services } from "../lib/data";
+import { sections, services } from "../lib/data";
 import type { NeedId } from "../lib/data";
 import { NEEDS, STAGES } from "../lib/scope";
 
+const T = sections.services;
+
 export default function Services() {
   const { input, toggleNeed } = useScope();
-  const stage = STAGES.find((s) => s.id === input.stage)!;
+  const stage = STAGES.find((s) => s.id === input.stage)!.label.toLowerCase();
+  const fill = (s: string) => s.replace("{stage}", stage);
+  const [colService, colBuild, colFirst, colNot] = T.cols.map(fill);
 
   return (
     <section id="services" className="section services" aria-labelledby="services-title">
       <div className="wrap">
-        <div className="sec-head">
-          <h2 id="services-title" className="sec-title">What you can pick, and when we&apos;d talk you out of it.</h2>
-          <p className="sec-lede">
-            The same four options as the draft above. Adding one here adds it there, and the first milestone
-            follows your answer to where you&apos;re starting ({stage.label.toLowerCase()}).
-          </p>
+        <div className="sec-head sec-head-stack">
+          <h2 id="services-title" className="sec-title">{T.title}</h2>
+          <p className="sec-lede">{fill(T.lede)}</p>
         </div>
 
         <div className="svc-table">
           <div className="svc-cols" aria-hidden="true">
-            <span>Service</span>
-            <span>What we build</span>
-            <span>First milestone, from {stage.label.toLowerCase()}</span>
-            <span>When we&apos;d talk you out of it</span>
+            <span>{colService}</span>
+            <span>{colBuild}</span>
+            <span>{colFirst}</span>
+            <span>{colNot}</span>
           </div>
           <ul className="svc-list">
             {services.map((s) => {
@@ -36,8 +37,10 @@ export default function Services() {
               return (
                 <li key={s.id} className="svc" data-on={on || undefined}>
                   <div className="svc-name">
-                    <Pictogram id={id} size={30} className="svc-pic" />
-                    <h3 className="svc-h">{s.heading}</h3>
+                    <h3 className="svc-h">
+                      <Pictogram id={id} size={22} className="svc-pic" />
+                      {s.heading}
+                    </h3>
                     <button
                       type="button"
                       className="svc-add"
@@ -49,17 +52,17 @@ export default function Services() {
                           {on ? <path d="M3.5 8.5l3 3 6-7" /> : <path d="M8 3.5v9M3.5 8h9" />}
                         </svg>
                       </span>
-                      {on ? "In your draft" : "Add to draft"}
+                      {on ? T.added : T.add}
                       <span className="sr-only">: {s.label}</span>
                     </button>
                   </div>
                   <p className="svc-body">{s.body}</p>
                   <p className="svc-first">
-                    <span className="svc-k">First milestone, from {stage.label.toLowerCase()}</span>
+                    <span className="svc-k">{colFirst}</span>
                     {need.milestone[input.stage]}
                   </p>
                   <p className="svc-not">
-                    <span className="svc-k">When we&apos;d talk you out of it</span>
+                    <span className="svc-k">{colNot}</span>
                     {s.notFor}
                   </p>
                 </li>
